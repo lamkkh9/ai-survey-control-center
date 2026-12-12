@@ -1,0 +1,55 @@
+# Dependencies and generated output
+node_modules/
+venv/
+.venv/
+dist/
+**/build/
+app_auto_android/xem_video/app/release/
+**/.gradle/
+**/.kotlin/
+**/.idea/
+__pycache__/
+*.py[cod]
+*.class
+*.log
+*.hprof
+*.apk
+*.aab
+.DS_Store
+Thumbs.db
+
+# Local configuration, credentials, signing keys, and live database
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.local-backups/
+
+# User scenarios can contain passwords, 2FA secrets and device information.
+# Only synthetic examples under examples/ are committed.
+kich_ban/
+
+# Artifacts read from real devices
+tests/android9-native/
+tests/scenario-current.xml
+tests/device-ui.png
+
+# Temporary bundles used by tests
+src/.web-test-entry.jsx
+tests/.web-test-bundle.cjs
+
+.runtime/
+.local-signing/
+**/keystore.properties
+desktop/release/
+.tools/
+.venv-backup-*/

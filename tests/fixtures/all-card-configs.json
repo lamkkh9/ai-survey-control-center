@@ -1,0 +1,979 @@
+{
+  "schemaVersion": 2,
+  "id": null,
+  "name": "35 card transport audit",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START",
+      "x": 0,
+      "y": 0,
+      "extra": ""
+    },
+    {
+      "id": "card-0",
+      "type": "TAP",
+      "x": 0,
+      "y": 50,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": ""
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-1",
+      "type": "SWIPE",
+      "x": 20,
+      "y": 50,
+      "config": {
+        "mode": "simple",
+        "direction": "up",
+        "from": {
+          "x": "",
+          "y": ""
+        },
+        "to": {
+          "x": "",
+          "y": ""
+        },
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-2",
+      "type": "TYPE_TEXT",
+      "x": 40,
+      "y": 50,
+      "config": {
+        "doClear": false,
+        "doType": true,
+        "locator": {
+          "kind": "xpath",
+          "value": ""
+        },
+        "text": "",
+        "inputMode": "char",
+        "typeTime": {
+          "min": "50",
+          "max": "200"
+        },
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-3",
+      "type": "ELEMENT_EXISTS",
+      "x": 60,
+      "y": 50,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": ""
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-4",
+      "type": "GET_ELEMENT_TEXT",
+      "x": 80,
+      "y": 50,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": ""
+        },
+        "resultMode": "first",
+        "targetVar": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-5",
+      "type": "SCROLL_UNTIL",
+      "x": 100,
+      "y": 50,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": ""
+        },
+        "direction": "up",
+        "maxScrolls": "10",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-6",
+      "type": "AI_OCR",
+      "x": 120,
+      "y": 50,
+      "config": {
+        "text": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-7",
+      "type": "TEMPLATE_MATCH",
+      "x": 140,
+      "y": 50,
+      "config": {
+        "imageName": "",
+        "threshold": "95",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-8",
+      "type": "CHECK_PIXEL",
+      "x": 160,
+      "y": 50,
+      "config": {
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "hex": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-9",
+      "type": "KEY_BACK",
+      "x": 180,
+      "y": 50,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-10",
+      "type": "KEY_HOME",
+      "x": 200,
+      "y": 50,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-11",
+      "type": "KEY_APP_SWITCH",
+      "x": 220,
+      "y": 50,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-12",
+      "type": "LAUNCH_APP",
+      "x": 240,
+      "y": 50,
+      "config": {
+        "launchMode": "app",
+        "package": "",
+        "activity": "",
+        "deeplink": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-13",
+      "type": "GET_FOREGROUND_PACKAGE",
+      "x": 260,
+      "y": 50,
+      "config": {
+        "targetVar": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-14",
+      "type": "CLEAR_APP_DATA",
+      "x": 280,
+      "y": 50,
+      "config": {
+        "package": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-15",
+      "type": "CLEAR_APP_CACHE",
+      "x": 300,
+      "y": 50,
+      "config": {
+        "package": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-16",
+      "type": "KILL_ALL_APPS",
+      "x": 320,
+      "y": 50,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-17",
+      "type": "KILL_APP",
+      "x": 340,
+      "y": 50,
+      "config": {
+        "package": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-18",
+      "type": "ADB_COMMAND",
+      "x": 360,
+      "y": 50,
+      "config": {
+        "command": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-19",
+      "type": "OVERLAY",
+      "x": 380,
+      "y": 50,
+      "config": {
+        "linePackage": "",
+        "lineVideoCount": "",
+        "lineStatus": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-20",
+      "type": "LOG",
+      "x": 400,
+      "y": 50,
+      "config": {
+        "text": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-21",
+      "type": "COUNTER",
+      "x": 420,
+      "y": 50,
+      "config": {
+        "targetVar": "",
+        "op": "=",
+        "value": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-22",
+      "type": "IF_COMPARE",
+      "x": 440,
+      "y": 50,
+      "config": {
+        "conditions": [
+          {
+            "left": "",
+            "op": "==",
+            "right": ""
+          }
+        ],
+        "joinOp": "AND",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-23",
+      "type": "LOOP_FOR",
+      "x": 460,
+      "y": 50,
+      "config": {
+        "count": "1",
+        "indexVar": "",
+        "startAt": "0",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-24",
+      "type": "LOOP_WHILE",
+      "x": 480,
+      "y": 50,
+      "config": {
+        "conditions": [
+          {
+            "left": "",
+            "op": "==",
+            "right": ""
+          }
+        ],
+        "joinOp": "AND",
+        "maxLoops": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-25",
+      "type": "BREAK_LOOP",
+      "x": 500,
+      "y": 50,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-26",
+      "type": "SPLIT_TEXT",
+      "x": 520,
+      "y": 50,
+      "config": {
+        "mode": "lines",
+        "source": "",
+        "delimiter": "|",
+        "fields": [
+          {
+            "varName": "user"
+          },
+          {
+            "varName": "pass"
+          },
+          {
+            "varName": "two_fa"
+          }
+        ],
+        "chunkSize": "1",
+        "targetVar": "",
+        "countVar": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-27",
+      "type": "FILTER_LIST",
+      "x": 540,
+      "y": 50,
+      "config": {
+        "source": "",
+        "mode": "blacklist",
+        "excludeExact": "",
+        "excludeContains": "",
+        "minLength": "",
+        "cleanTrim": true,
+        "removeEmpty": true,
+        "unique": true,
+        "outputFormat": "jsonArray",
+        "targetVar": "",
+        "countVar": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-28",
+      "type": "CALL_SCENARIO",
+      "x": 560,
+      "y": 50,
+      "config": {
+        "targetType": "scenario",
+        "scenarioId": "",
+        "subroutine": "",
+        "inheritVariables": true,
+        "passParams": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-29",
+      "type": "SUB_START",
+      "x": 580,
+      "y": 50,
+      "config": {
+        "name": "audit_sub",
+        "desc": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-30",
+      "type": "RETURN",
+      "x": 600,
+      "y": 50,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-31",
+      "type": "END",
+      "x": 620,
+      "y": 50,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-32",
+      "type": "SET_PROXY",
+      "x": 640,
+      "y": 50,
+      "config": {
+        "host": "",
+        "port": "",
+        "user": "",
+        "pass": "",
+        "proxyType": "http",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-33",
+      "type": "CLEAR_PROXY",
+      "x": 660,
+      "y": 50,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-34",
+      "type": "HTTP_REQUEST",
+      "x": 680,
+      "y": 50,
+      "config": {
+        "url": "",
+        "method": "GET",
+        "headers": [],
+        "body": "",
+        "timeoutMs": "10000",
+        "extract": [
+          {
+            "path": "",
+            "targetVar": ""
+          }
+        ],
+        "missingPath": "error",
+        "responseVar": "",
+        "statusVar": "",
+        "sampleJson": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "card-35",
+      "type": "PARSE_JSON",
+      "x": 700,
+      "y": 50,
+      "config": {
+        "source": "",
+        "extract": [
+          {
+            "path": "",
+            "targetVar": ""
+          }
+        ],
+        "missingPath": "error",
+        "sampleJson": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    }
+  ],
+  "edges": [],
+  "variables": [
+    {
+      "name": "selected_tiktok_apps",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "selected_apps",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "tiktok_apps",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "accounts",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "accounts_json",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "raw_accounts",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "account_usernames",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "username",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "password",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "twoFa",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "two_fa",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "server_ip",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "device_id",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "device_name",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "battery",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "settings",
+      "type": "Runtime",
+      "value": "{}"
+    },
+    {
+      "name": "settings_json",
+      "type": "Runtime",
+      "value": "{}"
+    },
+    {
+      "name": "open_link_delay",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "video_load_delay",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "watch_time_min",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "watch_time_max",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "rest_time_minutes",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "views_before_rest",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "max_views_per_video",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "default_scenario_id",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "open_link_delay_ms",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "video_load_delay_ms",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "watch_time_min_ms",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "watch_time_max_ms",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "rest_time_ms",
+      "type": "Runtime",
+      "value": ""
+    }
+  ]
+}

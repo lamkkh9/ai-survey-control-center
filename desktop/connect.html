@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>No-code Control</title><link rel="stylesheet" href="connect.css"></head>
+<body><main><div class="badge">NO-CODE CONTROL · WINDOWS</div><h1>Quản lý điện thoại<br>trên cùng một hệ thống.</h1>
+<p>Kết nối server của bạn để dùng đầy đủ giao diện và chức năng như trên web.</p>
+<form id="form"><label for="server">Địa chỉ server</label><input id="server" type="text" placeholder="http://192.168.100.6 hoặc https://server-cua-ban" autocomplete="url" spellcheck="false" required maxlength="2048">
+<div class="hint">Nhập địa chỉ mở web quản lý, không thêm /api/v1.</div>
+<button id="connect" type="submit">Kết nối server</button><div id="status" role="status" aria-live="polite"></div></form>
+<footer>Địa chỉ được lưu trên máy này. Dữ liệu và kịch bản dùng chung với web trên server.</footer></main><script src="connect.js"></script></body></html>

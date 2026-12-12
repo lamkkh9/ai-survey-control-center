@@ -1,0 +1,5 @@
+<resources>
+    <item name="otp_input" type="id" />
+    <item name="get_text_match" type="id" />
+    <item name="outside_text_match" type="id" />
+</resources>

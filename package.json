@@ -1,0 +1,28 @@
+{
+  "name": "auto-phone",
+  "version": "1.0.0",
+  "description": "",
+  "main": "vite.config.js",
+  "scripts": {
+    "test": "node --test tests/web-contract.test.mjs tests/account-filters.test.mjs tests/api.test.mjs tests/remote-input.test.mjs tests/device-filters.test.mjs desktop/tests/server.test.cjs tests/scenario-capacity.test.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^1.48.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "recharts": "^3.10.1",
+    "vite": "^8.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "tailwindcss": "3.4.19"
+  }
+}

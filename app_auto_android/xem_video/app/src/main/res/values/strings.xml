@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Máy đào tiền</string>
+    <string name="accessibility_service_description">Dịch vụ hỗ trợ tự động click và thao tác kịch bản cho Máy đào tiền.</string>
+</resources>

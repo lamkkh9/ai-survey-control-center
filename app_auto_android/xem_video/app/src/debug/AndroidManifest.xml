@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".OtpFixtureActivity" android:exported="false" />
+        <activity android:name=".GetTextFixtureActivity" android:exported="false" />
+        <activity android:name=".DeeplinkFixtureActivity" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="scenario-test" android:host="fixture" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 2,
+  "id": null,
+  "name": "E2E — HTTP, vòng lặp, hàm con",
+  "variables": [
+    {
+      "name": "server_ip",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "device_id",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "sum",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "i",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "rounds",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "status",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "zero",
+      "type": "Static",
+      "value": "0"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START",
+      "category": "START",
+      "title": "START",
+      "x": 80,
+      "y": 160
+    },
+    {
+      "id": "http",
+      "type": "HTTP_REQUEST",
+      "category": "NETWORK",
+      "title": "HTTP_REQUEST",
+      "config": {
+        "url": "{{server_ip}}/api/v1/scenario/example/data",
+        "method": "GET",
+        "headers": [],
+        "timeoutMs": "10000",
+        "body": "",
+        "responseVar": "",
+        "statusVar": "status",
+        "extract": [
+          {
+            "path": "rounds",
+            "targetVar": "rounds"
+          }
+        ]
+      },
+      "x": 350,
+      "y": 160
+    },
+    {
+      "id": "init",
+      "type": "COUNTER",
+      "category": "LOGIC",
+      "title": "COUNTER",
+      "config": {
+        "targetVar": "sum",
+        "op": "=",
+        "value": "0"
+      },
+      "x": 640,
+      "y": 160
+    },
+    {
+      "id": "loop",
+      "type": "LOOP_FOR",
+      "category": "LOGIC",
+      "title": "LOOP_FOR",
+      "config": {
+        "count": "{{rounds}}",
+        "indexVar": "i",
+        "startAt": "0"
+      },
+      "x": 930,
+      "y": 160
+    },
+    {
+      "id": "call",
+      "type": "CALL_SCENARIO",
+      "category": "LOGIC",
+      "title": "CALL_SCENARIO",
+      "config": {
+        "targetType": "subroutine",
+        "subroutine": "add_index",
+        "inheritVariables": true,
+        "passParams": ""
+      },
+      "x": 930,
+      "y": 430
+    },
+    {
+      "id": "compare",
+      "type": "IF_COMPARE",
+      "category": "LOGIC",
+      "title": "IF_COMPARE",
+      "config": {
+        "conditions": [
+          {
+            "left": "{{sum}}",
+            "op": "==",
+            "right": "6"
+          }
+        ],
+        "joinOp": "AND"
+      },
+      "x": 1240,
+      "y": 160
+    },
+    {
+      "id": "log",
+      "type": "LOG",
+      "category": "SYSTEM",
+      "title": "LOG",
+      "config": {
+        "text": "E2E_OK thiết bị={{device_id}}; sum={{sum}}; HTTP={{status}}"
+      },
+      "x": 1550,
+      "y": 160
+    },
+    {
+      "id": "end",
+      "type": "END",
+      "category": "LOGIC",
+      "title": "END",
+      "config": {},
+      "x": 1830,
+      "y": 160
+    },
+    {
+      "id": "failure",
+      "type": "COUNTER",
+      "category": "LOGIC",
+      "title": "COUNTER",
+      "config": {
+        "targetVar": "sum",
+        "op": "/",
+        "value": "{{zero}}"
+      },
+      "x": 1250,
+      "y": 700
+    },
+    {
+      "id": "sub",
+      "type": "SUB_START",
+      "category": "LOGIC",
+      "title": "SUB_START",
+      "config": {
+        "name": "add_index",
+        "desc": "Cộng chỉ số vòng hiện tại"
+      },
+      "x": 80,
+      "y": 780
+    },
+    {
+      "id": "add",
+      "type": "COUNTER",
+      "category": "LOGIC",
+      "title": "COUNTER",
+      "config": {
+        "targetVar": "sum",
+        "op": "+",
+        "value": "{{i}}"
+      },
+      "x": 390,
+      "y": 780
+    },
+    {
+      "id": "return",
+      "type": "RETURN",
+      "category": "LOGIC",
+      "title": "RETURN",
+      "config": {},
+      "x": 700,
+      "y": 780
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "start",
+      "to": "http",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "e1",
+      "from": "http",
+      "to": "init",
+      "fromPort": "THANH_CONG"
+    },
+    {
+      "id": "e2",
+      "from": "http",
+      "to": "failure",
+      "fromPort": "THAT_BAI"
+    },
+    {
+      "id": "e3",
+      "from": "init",
+      "to": "loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "e4",
+      "from": "loop",
+      "to": "call",
+      "fromPort": "LAP"
+    },
+    {
+      "id": "e5",
+      "from": "call",
+      "to": "loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "e6",
+      "from": "loop",
+      "to": "compare",
+      "fromPort": "XONG"
+    },
+    {
+      "id": "e7",
+      "from": "compare",
+      "to": "log",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "e8",
+      "from": "compare",
+      "to": "failure",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "e9",
+      "from": "log",
+      "to": "end",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "e10",
+      "from": "sub",
+      "to": "add",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "e11",
+      "from": "add",
+      "to": "return",
+      "fromPort": "TRUE"
+    }
+  ]
+}

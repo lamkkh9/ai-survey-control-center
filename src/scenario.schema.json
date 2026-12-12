@@ -1,0 +1,2212 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tài liệu kịch bản (schemaVersion 2)",
+  "description": "Tự sinh từ App.jsx bởi tools/gen-contract.mjs. Điều kiện hiển thị (show) và bắt buộc có điều kiện được mô tả ở SCENARIO_CONTRACT.md, không biểu diễn ở đây.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "nodes",
+    "edges",
+    "variables"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 2
+    },
+    "id": {
+      "type": [
+        "string",
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "START",
+              "TAP",
+              "SWIPE",
+              "TYPE_TEXT",
+              "ELEMENT_EXISTS",
+              "GET_ELEMENT_TEXT",
+              "SCROLL_UNTIL",
+              "AI_OCR",
+              "TEMPLATE_MATCH",
+              "CHECK_PIXEL",
+              "KEY_BACK",
+              "KEY_HOME",
+              "KEY_APP_SWITCH",
+              "LAUNCH_APP",
+              "GET_FOREGROUND_PACKAGE",
+              "CLEAR_APP_DATA",
+              "CLEAR_APP_CACHE",
+              "KILL_ALL_APPS",
+              "KILL_APP",
+              "ADB_COMMAND",
+              "OVERLAY",
+              "LOG",
+              "COUNTER",
+              "IF_COMPARE",
+              "LOOP_FOR",
+              "LOOP_WHILE",
+              "BREAK_LOOP",
+              "SPLIT_TEXT",
+              "FILTER_LIST",
+              "CALL_SCENARIO",
+              "SUB_START",
+              "RETURN",
+              "END",
+              "SET_PROXY",
+              "CLEAR_PROXY",
+              "HTTP_REQUEST",
+              "PARSE_JSON"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "TAP"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_TAP"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "SWIPE"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_SWIPE"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "TYPE_TEXT"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_TYPE_TEXT"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "ELEMENT_EXISTS"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_ELEMENT_EXISTS"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "GET_ELEMENT_TEXT"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_GET_ELEMENT_TEXT"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "SCROLL_UNTIL"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_SCROLL_UNTIL"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "AI_OCR"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_AI_OCR"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "TEMPLATE_MATCH"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_TEMPLATE_MATCH"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "CHECK_PIXEL"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_CHECK_PIXEL"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "KEY_BACK"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_KEY_BACK"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "KEY_HOME"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_KEY_HOME"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "KEY_APP_SWITCH"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_KEY_APP_SWITCH"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "LAUNCH_APP"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_LAUNCH_APP"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "GET_FOREGROUND_PACKAGE"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_GET_FOREGROUND_PACKAGE"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "CLEAR_APP_DATA"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_CLEAR_APP_DATA"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "CLEAR_APP_CACHE"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_CLEAR_APP_CACHE"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "KILL_ALL_APPS"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_KILL_ALL_APPS"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "KILL_APP"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_KILL_APP"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "ADB_COMMAND"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_ADB_COMMAND"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "OVERLAY"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_OVERLAY"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "LOG"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_LOG"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "COUNTER"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_COUNTER"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "IF_COMPARE"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_IF_COMPARE"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "LOOP_FOR"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_LOOP_FOR"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "LOOP_WHILE"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_LOOP_WHILE"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "BREAK_LOOP"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_BREAK_LOOP"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "SPLIT_TEXT"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_SPLIT_TEXT"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "FILTER_LIST"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_FILTER_LIST"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "CALL_SCENARIO"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_CALL_SCENARIO"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "SUB_START"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_SUB_START"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "RETURN"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_RETURN"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "END"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_END"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "SET_PROXY"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_SET_PROXY"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "CLEAR_PROXY"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_CLEAR_PROXY"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "HTTP_REQUEST"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_HTTP_REQUEST"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "PARSE_JSON"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "config"
+              ],
+              "properties": {
+                "config": {
+                  "$ref": "#/definitions/config_PARSE_JSON"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "fromPort",
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "fromPort": {
+            "enum": [
+              "TRUE",
+              "LAP",
+              "FALSE",
+              "XONG",
+              "HET_DONG",
+              "THANH_CONG",
+              "THAT_BAI",
+              "LOI_JSON",
+              "THAY",
+              "KHONG_THAY",
+              "ERROR"
+            ]
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^(?=[A-Za-z0-9_]*[A-Za-z_])[A-Za-z0-9_]+$"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "wait": {
+      "type": "object",
+      "required": [
+        "min",
+        "max",
+        "random"
+      ],
+      "properties": {
+        "min": {
+          "type": "string"
+        },
+        "max": {
+          "type": "string"
+        },
+        "random": {
+          "type": "boolean"
+        }
+      }
+    },
+    "locator": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "xpath",
+            "text",
+            "resourceId",
+            "resourceIdPattern",
+            "accessibilityId"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "string"
+        },
+        "y": {
+          "type": "string"
+        }
+      }
+    },
+    "area": {
+      "type": "object",
+      "required": [
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "properties": {
+        "x1": {
+          "type": "string"
+        },
+        "y1": {
+          "type": "string"
+        },
+        "x2": {
+          "type": "string"
+        },
+        "y2": {
+          "type": "string"
+        }
+      }
+    },
+    "range": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "string"
+        },
+        "max": {
+          "type": "string"
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "required": [
+        "left",
+        "op",
+        "right"
+      ],
+      "properties": {
+        "left": {
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "==",
+            "!=",
+            ">",
+            "<",
+            ">=",
+            "<=",
+            "contains",
+            "startsWith",
+            "endsWith"
+          ]
+        },
+        "right": {
+          "type": "string"
+        }
+      }
+    },
+    "conditionGroup": {
+      "type": "object",
+      "required": [
+        "conditions",
+        "joinOp"
+      ],
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/condition"
+          }
+        },
+        "joinOp": {
+          "enum": [
+            "AND",
+            "OR"
+          ]
+        }
+      }
+    },
+    "extractRow": {
+      "type": "object",
+      "required": [
+        "path",
+        "targetVar"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "targetVar": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/definitions/conditionGroup"
+        }
+      }
+    },
+    "config_TAP": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "target": {
+          "type": "string",
+          "enum": [
+            "element",
+            "coordPoint",
+            "coordArea"
+          ],
+          "description": "Cách xác định vị trí. element: Theo phần tử; coordPoint: Theo tọa độ · điểm (x, y); coordArea: Theo tọa độ · vùng của nút (bấm ngẫu nhiên bên trong)"
+        },
+        "locator": {
+          "$ref": "#/definitions/locator",
+          "description": "Phần tử cần bấm. Không tìm thấy phần tử thì card báo lỗi: ghi log và đi cổng ERROR (không nối ERROR thì kịch bản dừng)."
+        },
+        "point": {
+          "$ref": "#/definitions/point",
+          "description": "Điểm bấm"
+        },
+        "area": {
+          "$ref": "#/definitions/area",
+          "description": "Vùng của nút (x1, y1 = góc trên trái · x2, y2 = góc dưới phải). Khi chạy, bấm ngẫu nhiên một vị trí bên trong vùng này."
+        },
+        "tapKind": {
+          "type": "string",
+          "enum": [
+            "single",
+            "double",
+            "hold"
+          ],
+          "description": "Kiểu bấm. single: Bấm thường; double: Bấm đôi; hold: Ấn giữ"
+        },
+        "holdMs": {
+          "type": "string",
+          "description": "Thời gian giữ (ms)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_SWIPE": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "simple",
+            "custom",
+            "random"
+          ],
+          "description": "Kiểu vuốt. simple: Đơn giản (chọn hướng); custom: Tùy chọn (nhập điểm đầu và điểm cuối); random: Ngẫu nhiên"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ],
+          "description": "Hướng vuốt. App tự lấy điểm đầu và điểm cuối.. up: Vuốt lên; down: Vuốt xuống; left: Vuốt trái; right: Vuốt phải"
+        },
+        "from": {
+          "$ref": "#/definitions/point",
+          "description": "Điểm bắt đầu (x, y)"
+        },
+        "to": {
+          "$ref": "#/definitions/point",
+          "description": "Điểm kết thúc (x, y)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_TYPE_TEXT": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "doClear": {
+          "type": "boolean",
+          "description": "Xóa text (xóa sạch nội dung cũ của ô nhập)"
+        },
+        "doType": {
+          "type": "boolean",
+          "description": "Nhập text (gõ nội dung mới). Chọn cả hai: xóa trước, nhập sau"
+        },
+        "locator": {
+          "$ref": "#/definitions/locator",
+          "description": "Ô nhập. Không tìm thấy phần tử thì card báo lỗi: ghi log và đi cổng ERROR (không nối ERROR thì kịch bản dừng)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Nội dung văn bản"
+        },
+        "inputMode": {
+          "type": "string",
+          "enum": [
+            "paste",
+            "char"
+          ],
+          "description": "Kiểu nhập. paste: Dán cả đoạn một lần; char: Gõ từng ký tự"
+        },
+        "typeTime": {
+          "$ref": "#/definitions/range",
+          "description": "Thời gian nhập: nghỉ ngẫu nhiên giữa các ký tự (ms)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_ELEMENT_EXISTS": {
+      "type": "object",
+      "required": [
+        "locator",
+        "timeoutMs",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "locator": {
+          "$ref": "#/definitions/locator",
+          "description": "Phần tử cần kiểm tra"
+        },
+        "timeoutMs": {
+          "type": "string",
+          "description": "Thời gian chờ tối đa (ms). Thấy phần tử trong thời gian chờ: đi cổng TRUE ngay (không chờ hết giờ). Hết giờ vẫn không thấy: đi cổng FALSE. Kết quả chỉ dùng để rẽ nhánh, không lưu vào biến. App tự quét mỗi 500ms."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_GET_ELEMENT_TEXT": {
+      "type": "object",
+      "required": [
+        "locator",
+        "targetVar",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "locator": {
+          "$ref": "#/definitions/locator",
+          "description": "Phần tử cần lấy text. Không tìm thấy phần tử thì card báo lỗi: ghi log và đi cổng ERROR (không nối ERROR thì kịch bản dừng)."
+        },
+        "resultMode": {
+          "type": "string",
+          "enum": [
+            "first",
+            "all"
+          ],
+          "description": "Số lượng kết quả. Lấy tất cả giữ một kết quả cho mỗi phần tử khớp, kể cả text trùng nhau hoặc rỗng, theo thứ tự tìm thấy. Không tự quét ngoài locator. Với Resource ID mẫu, dùng * cho phần ID thay đổi và có thể kết hợp class android.widget.TextView.. first: Lấy một phần tử đầu tiên; all: Lấy tất cả phần tử (JSON array)"
+        },
+        "targetVar": {
+          "type": "string",
+          "description": "Gán text vào biến"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_SCROLL_UNTIL": {
+      "type": "object",
+      "required": [
+        "locator",
+        "maxScrolls",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "locator": {
+          "$ref": "#/definitions/locator",
+          "description": "Phần tử cần tìm"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ],
+          "description": "Hướng cuộn. up: Lên (vuốt ngón tay lên); down: Xuống (vuốt ngón tay xuống); left: Sang trái; right: Sang phải"
+        },
+        "maxScrolls": {
+          "type": "string",
+          "description": "Số lần cuộn tối đa. Thấy phần tử thì dừng ngay (đi cổng THẤY). Hết số lần mà vẫn chưa thấy thì đi cổng KHÔNG THẤY. Mỗi lần cuộn dùng cách vuốt ngẫu nhiên của card Vuốt (điểm bắt đầu trong 1/4 màn hình, dài khoảng 2/3 màn hình, có vùng an toàn)."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_AI_OCR": {
+      "type": "object",
+      "required": [
+        "text",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Chữ cần nhận diện. Nhận diện chữ bằng AI trên ảnh màn hình (dùng cho Game / Webview không có cây phần tử)."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_TEMPLATE_MATCH": {
+      "type": "object",
+      "required": [
+        "imageName",
+        "threshold",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "imageName": {
+          "type": "string",
+          "description": "Ảnh mẫu (tên file). Nhập ảnh mẫu trong app, dùng đúng tên PNG app thông báo. Khớp tương quan ảnh cùng tỷ lệ; không cần OpenCV."
+        },
+        "threshold": {
+          "type": "string",
+          "description": "Độ giống tối thiểu (%)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_CHECK_PIXEL": {
+      "type": "object",
+      "required": [
+        "point",
+        "hex",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "point": {
+          "$ref": "#/definitions/point",
+          "description": "Tọa độ điểm ảnh (x, y)"
+        },
+        "hex": {
+          "type": "string",
+          "description": "Mã màu HEX"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_KEY_BACK": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_KEY_HOME": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_KEY_APP_SWITCH": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_LAUNCH_APP": {
+      "type": "object",
+      "required": [
+        "package",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "launchMode": {
+          "type": "string",
+          "enum": [
+            "app",
+            "deeplink"
+          ],
+          "description": "Cách mở. app: Mở ứng dụng; deeplink: Mở Deeplink/URL"
+        },
+        "package": {
+          "type": "string",
+          "description": "Package"
+        },
+        "activity": {
+          "type": "string",
+          "description": "Activity (tùy chọn)"
+        },
+        "deeplink": {
+          "type": "string",
+          "description": "Deeplink/URL. Nhập đường dẫn được app đích hỗ trợ, hoặc dùng biến {{ten_bien}}. Không cần ADB. Không mở được sẽ đi ERROR."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_GET_FOREGROUND_PACKAGE": {
+      "type": "object",
+      "required": [
+        "targetVar",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "targetVar": {
+          "type": "string",
+          "description": "Gán package vào biến"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_CLEAR_APP_DATA": {
+      "type": "object",
+      "required": [
+        "package",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "package": {
+          "type": "string",
+          "description": "Package. Xóa TOÀN BỘ dữ liệu, app như mới cài (mất cả tài khoản đang đăng nhập)."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_CLEAR_APP_CACHE": {
+      "type": "object",
+      "required": [
+        "package",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "package": {
+          "type": "string",
+          "description": "Package. Chỉ xóa cache, không đụng dữ liệu hay tài khoản."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_KILL_ALL_APPS": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_KILL_APP": {
+      "type": "object",
+      "required": [
+        "package",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "package": {
+          "type": "string",
+          "description": "Package. Tắt ép buộc một app theo package (dùng khi app treo, đơ)."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_ADB_COMMAND": {
+      "type": "object",
+      "required": [
+        "command",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Lệnh ADB. Android chỉ Accessibility: lệnh chạy với UID ứng dụng. am/pm/settings/input/adb/su cần quyền shell và đi ERROR. Dùng card Mở app hoặc các card Cài đặt thay thế. Giới hạn lệnh 15 giây; không trả kết quả vào biến."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_OVERLAY": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "linePackage": {
+          "type": "string",
+          "description": "Dòng Package"
+        },
+        "lineVideoCount": {
+          "type": "string",
+          "description": "Dòng Số video"
+        },
+        "lineStatus": {
+          "type": "string",
+          "description": "Dòng Trạng thái"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_LOG": {
+      "type": "object",
+      "required": [
+        "text",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Nội dung log. Ghi vào log của thiết bị Android. App gắn thời gian vào mỗi dòng; xem bằng nút Log trong app."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_COUNTER": {
+      "type": "object",
+      "required": [
+        "targetVar",
+        "value",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "targetVar": {
+          "type": "string",
+          "description": "Biến"
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "=",
+            "+",
+            "-",
+            "*",
+            "/",
+            "%"
+          ],
+          "description": "Phép tính. =: =  gán thẳng (thay giá trị cũ); +: +  cộng (chữ thì nối chuỗi); -: -  trừ; *: x  nhân; /: /  chia; %: %  chia lấy dư"
+        },
+        "value": {
+          "type": "string",
+          "description": "Giá trị. Nhập tay hoặc lấy từ biến khác, có thể trộn chữ và biến. Kết quả ghi lại vào chính biến này. Biến chưa có giá trị được coi là 0. Chia cho 0 hoặc biến đang chứa chữ mà tính số: báo lỗi."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_IF_COMPARE": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/condition"
+          },
+          "description": "Điều kiện"
+        },
+        "joinOp": {
+          "enum": [
+            "AND",
+            "OR"
+          ]
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_LOOP_FOR": {
+      "type": "object",
+      "required": [
+        "count",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "count": {
+          "type": "string",
+          "description": "Số lần lặp"
+        },
+        "indexVar": {
+          "type": "string",
+          "description": "Biến đếm vòng (tùy chọn). Mỗi vòng ghi số thứ tự vòng hiện tại vào biến này. Nối cổng LẶP tới các card cần lặp, card cuối nối quay lại card For. Đủ số lần thì đi cổng XONG."
+        },
+        "startAt": {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "description": "Bắt đầu từ. 0: 0 (vòng đầu = 0, khớp vị trí trong danh sách JSON); 1: 1 (vòng đầu = 1)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_LOOP_WHILE": {
+      "type": "object",
+      "required": [
+        "maxLoops",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/condition"
+          },
+          "description": "Điều kiện lặp"
+        },
+        "joinOp": {
+          "enum": [
+            "AND",
+            "OR"
+          ]
+        },
+        "maxLoops": {
+          "type": "string",
+          "description": "Số vòng tối đa (an toàn). Nhập số nguyên từ 1 đến 100000. Kiểm tra điều kiện trước mỗi vòng; chạm giới hạn thì thoát XONG. Mỗi lần chạy còn có giới hạn tổng 100000 bước, gồm tất cả card."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_BREAK_LOOP": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_SPLIT_TEXT": {
+      "type": "object",
+      "required": [
+        "source",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "lines",
+            "characters"
+          ],
+          "description": "Cách tách. lines: Tách từng dòng theo dấu ngăn cách; characters: Tách lần lượt theo số ký tự"
+        },
+        "source": {
+          "type": "string",
+          "description": "Văn bản nguồn (mỗi dòng một bản ghi)"
+        },
+        "delimiter": {
+          "type": "string",
+          "description": "Ký tự ngăn cách (một ký tự). Hai ký tự ngăn cách liền nhau nghĩa là vị trí đó rỗng, các vị trí sau không bị lệch. Giá trị rỗng vẫn được ghi vào biến. Mỗi giá trị được cắt khoảng trắng đầu/cuối."
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "varName"
+            ],
+            "properties": {
+              "varName": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Cấu trúc dòng (từ trên xuống, theo thứ tự giá trị). Mỗi lần kịch bản chạy qua card này, lấy dòng kế tiếp (bắt đầu từ dòng 1; trong vòng lặp mỗi vòng tự sang dòng mới). Hết dòng thì đi cổng HẾT DÒNG. Dòng thiếu giá trị thì biến thừa để rỗng."
+        },
+        "chunkSize": {
+          "type": "string",
+          "description": "Số ký tự mỗi lần tách. Tự nhập 1, 2, 3, 4… hoặc {{so_ky_tu}}; số nguyên từ 1 đến 100000. Ví dụ ABCDE, nhập 2 → AB, CD, E."
+        },
+        "targetVar": {
+          "type": "string",
+          "description": "Biến nhận nhóm ký tự hiện tại"
+        },
+        "countVar": {
+          "type": "string",
+          "description": "Biến nhận tổng số nhóm (tùy chọn)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_FILTER_LIST": {
+      "type": "object",
+      "required": [
+        "source",
+        "targetVar",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Dữ liệu nguồn (mảng JSON hoặc chuỗi văn bản)"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "blacklist",
+            "whitelist"
+          ],
+          "description": "Chế độ lọc. blacklist: Lọc bỏ (Loại bỏ các mục khớp điều kiện bên dưới); whitelist: Chỉ giữ lại (Chỉ giữ các mục khớp điều kiện bên dưới)"
+        },
+        "excludeExact": {
+          "type": "string",
+          "description": "Khớp chính xác (mỗi từ một dòng). Mỗi từ một dòng. Mục nào trùng khớp chính xác từ này sẽ được xử lý."
+        },
+        "excludeContains": {
+          "type": "string",
+          "description": "Chứa ký tự / từ khóa (phân cách bằng dấu phẩy). Ví dụ nhập \"+\" sẽ lọc bỏ các mục như \"9+\", \"99+\". Phân cách nhiều từ bằng dấu phẩy."
+        },
+        "minLength": {
+          "type": "string",
+          "description": "Độ dài tối thiểu (ký tự). Mục ngắn hơn độ dài này sẽ bị loại bỏ (hữu ích để lọc badge rác, icon)."
+        },
+        "cleanTrim": {
+          "type": "boolean",
+          "description": "Cắt khoảng trắng thừa ở 2 đầu từng mục (Trim)"
+        },
+        "removeEmpty": {
+          "type": "boolean",
+          "description": "Bỏ các mục rỗng"
+        },
+        "unique": {
+          "type": "boolean",
+          "description": "Loại bỏ phần tử trùng lặp (Unique)"
+        },
+        "outputFormat": {
+          "type": "string",
+          "enum": [
+            "jsonArray",
+            "lines"
+          ],
+          "description": "Định dạng kết quả đầu ra. jsonArray: Mảng JSON ([\"user1\", \"user2\"]); lines: Từng dòng văn bản (để nối vào card Tách văn bản)"
+        },
+        "targetVar": {
+          "type": "string",
+          "description": "Gán kết quả sạch vào biến"
+        },
+        "countVar": {
+          "type": "string",
+          "description": "Gán số lượng phần tử vào biến (tùy chọn)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_CALL_SCENARIO": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "targetType": {
+          "type": "string",
+          "enum": [
+            "scenario",
+            "subroutine"
+          ],
+          "description": "Loại kịch bản con. Chọn gọi kịch bản từ file riêng biệt hay gọi nhánh hàm con (SUB_START) nằm ngay trên canvas này.. scenario: 📁 Kịch bản độc lập (file khác); subroutine: 🚩 Nhánh con nội bộ (cùng canvas)"
+        },
+        "scenarioId": {
+          "type": "string",
+          "description": "ID hoặc Tên kịch bản con. Nhập ID số hoặc Tên kịch bản con cần gọi. Khi chạy, App Android sẽ thực thi kịch bản con từ đầu đến cuối, sau đó quay lại chạy tiếp từ cổng TRUE của card này."
+        },
+        "subroutine": {
+          "type": "string",
+          "description": "Tên nhánh con nội bộ. Nhập tên hàm con (khớp với tên ở card [Bắt đầu hàm con] trên canvas)."
+        },
+        "inheritVariables": {
+          "type": "boolean",
+          "description": "Dùng chung biến với kịch bản cha (Inherit Scope)"
+        },
+        "passParams": {
+          "type": "string",
+          "description": "Tham số truyền vào (JSON hoặc biến, tùy chọn). Các khóa này sẽ được gán đè vào biến của kịch bản con khi bắt đầu chạy."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_SUB_START": {
+      "type": "object",
+      "required": [
+        "name",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Tên hàm con. Tên định danh duy nhất của nhánh con trên canvas (vd: dong_popup, check_mang). Card [Gọi kịch bản con] sẽ trỏ tới tên này."
+        },
+        "desc": {
+          "type": "string",
+          "description": "Mô tả nhiệm vụ. Ghi chú tóm tắt công việc của hàm con này."
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_RETURN": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_END": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_SET_PROXY": {
+      "type": "object",
+      "required": [
+        "host",
+        "port",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "IP / tên máy chủ"
+        },
+        "port": {
+          "type": "string",
+          "description": "Port"
+        },
+        "user": {
+          "type": "string",
+          "description": "User (tùy chọn)"
+        },
+        "pass": {
+          "type": "string",
+          "description": "Pass (tùy chọn). Proxy không có đăng nhập thì để trống User và Pass, kết nối thẳng."
+        },
+        "proxyType": {
+          "type": "string",
+          "enum": [
+            "http",
+            "socks5"
+          ],
+          "description": "Loại proxy. http: HTTP; socks5: SOCKS5"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_CLEAR_PROXY": {
+      "type": "object",
+      "required": [
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_HTTP_REQUEST": {
+      "type": "object",
+      "required": [
+        "url",
+        "timeoutMs",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "URL. Có thể bắt đầu bằng biến chứa URL đầy đủ. {{server_ip}} đã gồm http:// hoặc https://, không thêm giao thức phía trước."
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE"
+          ],
+          "description": "Phương thức. GET: GET; POST: POST; PUT: PUT; DELETE: DELETE"
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "value"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Header"
+        },
+        "body": {
+          "type": "string",
+          "description": "Body (nội dung gửi đi). Text thuần, nhập tự do (kể cả JSON). Chỉ các {{biến}} hợp lệ được thay, mọi ngoặc nhọn đơn của JSON giữ nguyên."
+        },
+        "timeoutMs": {
+          "type": "string",
+          "description": "Thời gian chờ phản hồi tối đa (ms)"
+        },
+        "extract": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/extractRow"
+          },
+          "description": "Lấy dữ liệu từ phản hồi. Ví dụ [{{acc_so}}].username; chỉ số bắt đầu từ 0. Xử lý từ trên xuống dưới. JSON con được lưu dạng text. Chọn cách xử lý khi không tìm thấy đường dẫn ở bên dưới."
+        },
+        "missingPath": {
+          "type": "string",
+          "enum": [
+            "error",
+            "empty"
+          ],
+          "description": "Không tìm thấy đường dẫn. error: Báo lỗi → ERROR; empty: Gán chuỗi rỗng (tương thích cũ)"
+        },
+        "responseVar": {
+          "type": "string",
+          "description": "Lưu toàn bộ phản hồi vào biến (tùy chọn)"
+        },
+        "statusVar": {
+          "type": "string",
+          "description": "Gán mã trạng thái vào biến (tùy chọn). Ví dụ 200, 404; dùng với IF so sánh để rẽ nhánh. Server trả lỗi (4xx/5xx), hết thời gian chờ hoặc mất mạng: đi cổng THẤT BẠI."
+        },
+        "sampleJson": {
+          "type": "string",
+          "description": "JSON mẫu của phản hồi (tùy chọn)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    },
+    "config_PARSE_JSON": {
+      "type": "object",
+      "required": [
+        "source",
+        "waitBefore",
+        "waitAfter"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "JSON nguồn. Thường chọn biến chứa JSON bằng nút {x} (ví dụ JSON con do card Gửi request lưu). Nhập tay vẫn dùng được để thử."
+        },
+        "extract": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/extractRow"
+          },
+          "description": "Lấy dữ liệu. Ví dụ [{{acc_so}}].username; chỉ số bắt đầu từ 0. Xử lý từ trên xuống dưới. JSON con được lưu dạng text. Chọn cách xử lý khi không tìm thấy đường dẫn ở bên dưới."
+        },
+        "missingPath": {
+          "type": "string",
+          "enum": [
+            "error",
+            "empty"
+          ],
+          "description": "Không tìm thấy đường dẫn. error: Báo lỗi → ERROR; empty: Gán chuỗi rỗng (tương thích cũ)"
+        },
+        "sampleJson": {
+          "type": "string",
+          "description": "JSON mẫu (tùy chọn)"
+        },
+        "waitBefore": {
+          "$ref": "#/definitions/wait"
+        },
+        "waitAfter": {
+          "$ref": "#/definitions/wait"
+        }
+      }
+    }
+  }
+}

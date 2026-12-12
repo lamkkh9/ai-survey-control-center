@@ -1,0 +1,2632 @@
+{
+  "schemaVersion": 2,
+  "id": null,
+  "name": "Mẫu app mặc định — No-code cơ bản",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START",
+      "title": "Bắt đầu mẫu từ app mặc định",
+      "x": 0,
+      "y": 100
+    },
+    {
+      "id": "intro",
+      "type": "LOG",
+      "title": "Phạm vi bản mẫu",
+      "x": 300,
+      "y": 100,
+      "config": {
+        "text": "Mẫu cơ bản: duyệt app, đăng nhập và mở video. Chưa chuyển đổi luân phiên tài khoản/2FA/captcha; không cập nhật trạng thái tài khoản tự động.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "apps",
+      "type": "FILTER_LIST",
+      "title": "Đếm danh sách app đã chọn",
+      "x": 600,
+      "y": 100,
+      "config": {
+        "source": "{{selected_tiktok_apps}}",
+        "mode": "blacklist",
+        "excludeExact": "",
+        "excludeContains": "",
+        "minLength": "0",
+        "cleanTrim": false,
+        "removeEmpty": true,
+        "unique": false,
+        "outputFormat": "json",
+        "targetVar": "APPS",
+        "countVar": "APPS_COUNT",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "app_loop",
+      "type": "LOOP_FOR",
+      "title": "Duyệt từng app",
+      "x": 0,
+      "y": 280,
+      "config": {
+        "count": "{{APPS_COUNT}}",
+        "indexVar": "APP_INDEX",
+        "startAt": "0",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "app_value",
+      "type": "PARSE_JSON",
+      "title": "Lấy package của app",
+      "x": 300,
+      "y": 280,
+      "config": {
+        "source": "{{APPS}}",
+        "extract": [
+          {
+            "path": "[{{APP_INDEX}}]",
+            "targetVar": "APP_PACKAGE"
+          }
+        ],
+        "missingPath": "empty",
+        "sampleJson": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "app_log",
+      "type": "LOG",
+      "title": "Bắt đầu app",
+      "x": 600,
+      "y": 280,
+      "config": {
+        "text": "Bắt đầu app {{APP_PACKAGE}}",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "launch",
+      "type": "LAUNCH_APP",
+      "title": "Mở app đã chọn",
+      "x": 0,
+      "y": 460,
+      "config": {
+        "launchMode": "app",
+        "package": "{{APP_PACKAGE}}",
+        "activity": "",
+        "deeplink": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "10000",
+          "max": "10000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "popup_call",
+      "type": "CALL_SCENARIO",
+      "title": "Dọn popup cơ bản",
+      "x": 300,
+      "y": 460,
+      "config": {
+        "targetType": "subroutine",
+        "scenarioId": "",
+        "subroutine": "POPUP_CO_BAN",
+        "inheritVariables": true,
+        "passParams": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "profile_check",
+      "type": "ELEMENT_EXISTS",
+      "title": "Tìm nút Hồ sơ",
+      "x": 1000,
+      "y": 100,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@content-desc=\"Hồ sơ\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "profile_tap",
+      "type": "TAP",
+      "title": "Mở Hồ sơ",
+      "x": 1300,
+      "y": 100,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@content-desc=\"Hồ sơ\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "login_check",
+      "type": "ELEMENT_EXISTS",
+      "title": "Ưu tiên nhận diện trang đăng nhập",
+      "x": 1600,
+      "y": 100,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Đăng nhập vào TikTok\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "signup_check",
+      "type": "ELEMENT_EXISTS",
+      "title": "Nhận diện trang đăng ký",
+      "x": 1000,
+      "y": 280,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Đăng ký TikTok\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "signup_login",
+      "type": "TAP",
+      "title": "Chuyển đăng ký sang đăng nhập",
+      "x": 1300,
+      "y": 280,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//android.widget.Button[@text=\"Bạn đã có tài khoản? Đăng nhập\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "profile_empty",
+      "type": "ELEMENT_EXISTS",
+      "title": "Nhận diện hồ sơ chưa đăng nhập",
+      "x": 1600,
+      "y": 280,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Tạo hồ sơ, follow các tài khoản khác, quay video của chính bạn, v.v.\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "profile_login",
+      "type": "TAP",
+      "title": "Mở đăng nhập từ hồ sơ",
+      "x": 1000,
+      "y": 460,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Đăng nhập\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "logged_in",
+      "type": "ELEMENT_EXISTS",
+      "title": "Xác nhận hồ sơ đã đăng nhập",
+      "x": 1300,
+      "y": 460,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Sửa hồ sơ\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "unknown_page",
+      "type": "LOG",
+      "title": "Không tự đoán trạng thái đăng nhập",
+      "x": 1600,
+      "y": 460,
+      "config": {
+        "text": "Không nhận diện được trạng thái app {{APP_PACKAGE}}; chuyển app kế tiếp. Kiểm tra locator trên máy.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "accounts_count",
+      "type": "FILTER_LIST",
+      "title": "Đếm tài khoản máy được giao",
+      "x": 2000,
+      "y": 100,
+      "config": {
+        "source": "{{accounts}}",
+        "mode": "blacklist",
+        "excludeExact": "",
+        "excludeContains": "",
+        "minLength": "0",
+        "cleanTrim": false,
+        "removeEmpty": true,
+        "unique": false,
+        "outputFormat": "json",
+        "targetVar": "ACCOUNTS_LIST",
+        "countVar": "ACCOUNTS_LIST_COUNT",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "account_loop",
+      "type": "LOOP_FOR",
+      "title": "Tìm tài khoản LIVE đủ thông tin",
+      "x": 2300,
+      "y": 100,
+      "config": {
+        "count": "{{ACCOUNTS_LIST_COUNT}}",
+        "indexVar": "ACC_INDEX",
+        "startAt": "0",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "account_value",
+      "type": "PARSE_JSON",
+      "title": "Lấy thông tin tài khoản",
+      "x": 2600,
+      "y": 100,
+      "config": {
+        "source": "{{ACCOUNTS_LIST}}",
+        "extract": [
+          {
+            "path": "[{{ACC_INDEX}}].username",
+            "targetVar": "username"
+          },
+          {
+            "path": "[{{ACC_INDEX}}].password",
+            "targetVar": "password"
+          },
+          {
+            "path": "[{{ACC_INDEX}}].twoFa",
+            "targetVar": "twoFa"
+          },
+          {
+            "path": "[{{ACC_INDEX}}].status",
+            "targetVar": "ACCOUNT_STATUS"
+          }
+        ],
+        "missingPath": "empty",
+        "sampleJson": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "account_live",
+      "type": "IF_COMPARE",
+      "title": "Chỉ chọn tài khoản LIVE",
+      "x": 2000,
+      "y": 280,
+      "config": {
+        "conditions": [
+          {
+            "left": "{{ACCOUNT_STATUS}}",
+            "op": "==",
+            "right": "LIVE"
+          }
+        ],
+        "joinOp": "AND",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "account_status_empty",
+      "type": "IF_COMPARE",
+      "title": "Cho phép trạng thái chưa đặt như app mặc định",
+      "x": 2300,
+      "y": 280,
+      "config": {
+        "conditions": [
+          {
+            "left": "{{ACCOUNT_STATUS}}",
+            "op": "==",
+            "right": ""
+          }
+        ],
+        "joinOp": "AND",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "username_ok",
+      "type": "IF_COMPARE",
+      "title": "Username khác rỗng",
+      "x": 2600,
+      "y": 280,
+      "config": {
+        "conditions": [
+          {
+            "left": "{{username}}",
+            "op": "!=",
+            "right": ""
+          }
+        ],
+        "joinOp": "AND",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "password_ok",
+      "type": "IF_COMPARE",
+      "title": "Password khác rỗng",
+      "x": 2000,
+      "y": 460,
+      "config": {
+        "conditions": [
+          {
+            "left": "{{password}}",
+            "op": "!=",
+            "right": ""
+          }
+        ],
+        "joinOp": "AND",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "method",
+      "type": "TAP",
+      "title": "Chọn đăng nhập điện thoại/email/username",
+      "x": 2300,
+      "y": 460,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@content-desc=\"Số điện thoại/email/tên người dùng\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "email_tab",
+      "type": "TAP",
+      "title": "Chọn tab Email/tên người dùng",
+      "x": 2600,
+      "y": 460,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Email/tên người dùng\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "username_input",
+      "type": "TYPE_TEXT",
+      "title": "Nhập username được giao",
+      "x": 2000,
+      "y": 640,
+      "config": {
+        "doClear": true,
+        "doType": true,
+        "locator": {
+          "kind": "xpath",
+          "value": "//android.widget.EditText[@text=\"Email hoặc TikTok ID\"]"
+        },
+        "text": "{{username}}",
+        "inputMode": "paste",
+        "typeTime": {
+          "min": "50",
+          "max": "200"
+        },
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "user_continue",
+      "type": "TAP",
+      "title": "Tiếp tục sau username",
+      "x": 2300,
+      "y": 640,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Tiếp tục\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "password_page",
+      "type": "ELEMENT_EXISTS",
+      "title": "Xác nhận trang nhập mật khẩu",
+      "x": 2600,
+      "y": 640,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Nhập mật khẩu\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "password_input",
+      "type": "TYPE_TEXT",
+      "title": "Nhập password được giao",
+      "x": 2000,
+      "y": 820,
+      "config": {
+        "doClear": true,
+        "doType": true,
+        "locator": {
+          "kind": "xpath",
+          "value": "//android.widget.EditText[@text=\"Mật khẩu\"]"
+        },
+        "text": "{{password}}",
+        "inputMode": "paste",
+        "typeTime": {
+          "min": "50",
+          "max": "200"
+        },
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "pass_continue",
+      "type": "TAP",
+      "title": "Tiếp tục sau password",
+      "x": 2300,
+      "y": 820,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Tiếp tục\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "rate_limit",
+      "type": "ELEMENT_EXISTS",
+      "title": "Kiểm tra giới hạn đăng nhập",
+      "x": 2600,
+      "y": 820,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Bạn truy cập dịch vụ của chúng tôi quá thường xuyên.\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "rate_log",
+      "type": "LOG",
+      "title": "Dừng thử khi bị giới hạn",
+      "x": 2000,
+      "y": 1000,
+      "config": {
+        "text": "App {{APP_PACKAGE}} bị giới hạn đăng nhập; không tiếp tục thử tài khoản.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "post_login",
+      "type": "ELEMENT_EXISTS",
+      "title": "Xác nhận đăng nhập bằng Sửa hồ sơ",
+      "x": 2300,
+      "y": 1000,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Sửa hồ sơ\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "post_home",
+      "type": "ELEMENT_EXISTS",
+      "title": "Tìm Hồ sơ sau đăng nhập",
+      "x": 2600,
+      "y": 1000,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@content-desc=\"Hồ sơ\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "post_profile",
+      "type": "TAP",
+      "title": "Vào hồ sơ để xác nhận",
+      "x": 2000,
+      "y": 1180,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@content-desc=\"Hồ sơ\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "post_profile_ok",
+      "type": "ELEMENT_EXISTS",
+      "title": "Xác nhận hồ sơ của phiên đăng nhập",
+      "x": 2300,
+      "y": 1180,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Sửa hồ sơ\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "challenge_log",
+      "type": "LOG",
+      "title": "Cần xử lý 2FA/captcha hoặc lỗi đăng nhập",
+      "x": 2600,
+      "y": 1180,
+      "config": {
+        "text": "Chưa xác nhận đăng nhập. Kiểm tra 2FA/captcha/mật khẩu trên máy; mẫu dừng tại đây, không tự báo LIVE.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "login_break",
+      "type": "BREAK_LOOP",
+      "title": "Đã đăng nhập: thoát duyệt tài khoản",
+      "x": 2000,
+      "y": 1360,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "no_account",
+      "type": "LOG",
+      "title": "Không còn tài khoản hợp lệ",
+      "x": 2300,
+      "y": 1360,
+      "config": {
+        "text": "Không có tài khoản đủ điều kiện; chuyển app tiếp theo.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "videos_fetch",
+      "type": "HTTP_REQUEST",
+      "title": "Lấy video chưa hoàn thành từ server",
+      "x": 3000,
+      "y": 100,
+      "config": {
+        "url": "{{server_ip}}/api/v1/video/uncompleted",
+        "method": "GET",
+        "headers": [],
+        "body": "",
+        "timeoutMs": "15000",
+        "extract": [
+          {
+            "path": "videos",
+            "targetVar": "VIDEOS"
+          }
+        ],
+        "missingPath": "error",
+        "responseVar": "VIDEO_RESPONSE",
+        "statusVar": "VIDEO_HTTP_STATUS",
+        "sampleJson": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_count",
+      "type": "FILTER_LIST",
+      "title": "Đếm video trả về",
+      "x": 3300,
+      "y": 100,
+      "config": {
+        "source": "{{VIDEOS}}",
+        "mode": "blacklist",
+        "excludeExact": "",
+        "excludeContains": "",
+        "minLength": "0",
+        "cleanTrim": false,
+        "removeEmpty": true,
+        "unique": false,
+        "outputFormat": "json",
+        "targetVar": "VIDEO_LIST",
+        "countVar": "VIDEO_LIST_COUNT",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_loop",
+      "type": "LOOP_FOR",
+      "title": "Duyệt video trong phiên",
+      "x": 3600,
+      "y": 100,
+      "config": {
+        "count": "{{VIDEO_LIST_COUNT}}",
+        "indexVar": "VIDEO_INDEX",
+        "startAt": "0",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_limit",
+      "type": "IF_COMPARE",
+      "title": "Giới hạn số video mỗi app",
+      "x": 3000,
+      "y": 280,
+      "config": {
+        "conditions": [
+          {
+            "left": "{{VIDEO_INDEX}}",
+            "op": "<",
+            "right": "{{MAX_VIDEOS_PER_APP}}"
+          }
+        ],
+        "joinOp": "AND",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_break",
+      "type": "BREAK_LOOP",
+      "title": "Đủ số video mẫu: thoát vòng",
+      "x": 3300,
+      "y": 280,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_value",
+      "type": "PARSE_JSON",
+      "title": "Lấy ID và URL video",
+      "x": 3600,
+      "y": 280,
+      "config": {
+        "source": "{{VIDEO_LIST}}",
+        "extract": [
+          {
+            "path": "[{{VIDEO_INDEX}}].video_id",
+            "targetVar": "VIDEO_ID"
+          },
+          {
+            "path": "[{{VIDEO_INDEX}}].url",
+            "targetVar": "VIDEO_URL"
+          }
+        ],
+        "missingPath": "empty",
+        "sampleJson": "",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_id_ok",
+      "type": "IF_COMPARE",
+      "title": "Video có ID để mở deeplink",
+      "x": 3000,
+      "y": 460,
+      "config": {
+        "conditions": [
+          {
+            "left": "{{VIDEO_ID}}",
+            "op": "!=",
+            "right": ""
+          }
+        ],
+        "joinOp": "AND",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_deeplink",
+      "type": "LAUNCH_APP",
+      "title": "Mở video bằng deeplink",
+      "x": 3300,
+      "y": 460,
+      "config": {
+        "launchMode": "deeplink",
+        "package": "{{APP_PACKAGE}}",
+        "activity": "",
+        "deeplink": "tiktok://aweme/detail/{{VIDEO_ID}}",
+        "waitBefore": {
+          "min": "{{OPEN_LINK_DELAY_MS}}",
+          "max": "{{OPEN_LINK_DELAY_MS}}",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "{{VIDEO_LOAD_DELAY_MS}}",
+          "max": "{{VIDEO_LOAD_DELAY_MS}}",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_url",
+      "type": "LAUNCH_APP",
+      "title": "Mở URL video dự phòng",
+      "x": 3600,
+      "y": 460,
+      "config": {
+        "launchMode": "deeplink",
+        "package": "{{APP_PACKAGE}}",
+        "activity": "",
+        "deeplink": "{{VIDEO_URL}}",
+        "waitBefore": {
+          "min": "{{OPEN_LINK_DELAY_MS}}",
+          "max": "{{OPEN_LINK_DELAY_MS}}",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "{{VIDEO_LOAD_DELAY_MS}}",
+          "max": "{{VIDEO_LOAD_DELAY_MS}}",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "watch_wait",
+      "type": "LOG",
+      "title": "Chờ xem video theo thời gian mẫu",
+      "x": 3000,
+      "y": 640,
+      "config": {
+        "text": "Đã mở video {{VIDEO_ID}} trên {{APP_PACKAGE}}; bắt đầu chờ {{WATCH_TIME_MS}} ms.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "{{WATCH_TIME_MS}}",
+          "max": "{{WATCH_TIME_MS}}",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "video_back",
+      "type": "KEY_BACK",
+      "title": "Quay lại sau video",
+      "x": 3300,
+      "y": 640,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "api_fail",
+      "type": "LOG",
+      "title": "API video thất bại",
+      "x": 3600,
+      "y": 640,
+      "config": {
+        "text": "Không lấy được video, HTTP {{VIDEO_HTTP_STATUS}}; chuyển app tiếp theo.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "done",
+      "type": "LOG",
+      "title": "Hoàn thành mẫu",
+      "x": 600,
+      "y": 460,
+      "config": {
+        "text": "Đã hoàn thành mẫu no-code cho danh sách app đã chọn.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "END",
+      "title": "Kết thúc",
+      "x": 0,
+      "y": 640,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "error",
+      "type": "LOG",
+      "title": "Dừng khi card lỗi",
+      "x": 4000,
+      "y": 100,
+      "config": {
+        "text": "Card trước gặp lỗi. Xem dòng ERROR để biết locator/biến cần sửa. Không tự bỏ qua lỗi đăng nhập.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "error_end",
+      "type": "END",
+      "title": "Kết thúc do lỗi",
+      "x": 4300,
+      "y": 100,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "popup_start",
+      "type": "SUB_START",
+      "title": "Hàm dọn popup cơ bản",
+      "x": 4600,
+      "y": 100,
+      "config": {
+        "name": "POPUP_CO_BAN",
+        "desc": "Mẫu xử lý thông báo và nút bỏ qua; bổ sung popup của phiên bản TikTok thực tế.",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "popup_notify",
+      "type": "ELEMENT_EXISTS",
+      "title": "Có popup bật thông báo?",
+      "x": 4000,
+      "y": 280,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Bật thông báo\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "popup_later",
+      "type": "TAP",
+      "title": "Để sau cho thông báo",
+      "x": 4300,
+      "y": 280,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Để sau\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "popup_skip",
+      "type": "ELEMENT_EXISTS",
+      "title": "Có nút Bỏ qua?",
+      "x": 4600,
+      "y": 280,
+      "config": {
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Bỏ qua\"]"
+        },
+        "timeoutMs": "5000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "popup_skip_tap",
+      "type": "TAP",
+      "title": "Bỏ qua popup",
+      "x": 4000,
+      "y": 460,
+      "config": {
+        "target": "element",
+        "locator": {
+          "kind": "xpath",
+          "value": "//*[@text=\"Bỏ qua\"]"
+        },
+        "point": {
+          "x": "",
+          "y": ""
+        },
+        "area": {
+          "x1": "",
+          "y1": "",
+          "x2": "",
+          "y2": ""
+        },
+        "tapKind": "single",
+        "holdMs": "1000",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "2000",
+          "max": "2000",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "popup_return",
+      "type": "RETURN",
+      "title": "Trở về luồng chính",
+      "x": 4300,
+      "y": 460,
+      "config": {
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "login_init",
+      "type": "COUNTER",
+      "title": "Khởi tạo kết quả đăng nhập",
+      "x": 2600,
+      "y": 1360,
+      "config": {
+        "targetVar": "LOGIN_OK",
+        "op": "=",
+        "value": "0",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "login_set",
+      "type": "COUNTER",
+      "title": "Đã xác nhận đăng nhập",
+      "x": 2000,
+      "y": 1540,
+      "config": {
+        "targetVar": "LOGIN_OK",
+        "op": "=",
+        "value": "1",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    },
+    {
+      "id": "login_done",
+      "type": "IF_COMPARE",
+      "title": "Thoát vòng do đăng nhập thành công?",
+      "x": 2300,
+      "y": 1540,
+      "config": {
+        "conditions": [
+          {
+            "left": "{{LOGIN_OK}}",
+            "op": "==",
+            "right": "1"
+          }
+        ],
+        "joinOp": "AND",
+        "waitBefore": {
+          "min": "300",
+          "max": "300",
+          "random": false
+        },
+        "waitAfter": {
+          "min": "500",
+          "max": "500",
+          "random": false
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-TRUE-intro",
+      "from": "start",
+      "to": "intro",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "intro-TRUE-apps",
+      "from": "intro",
+      "to": "apps",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "apps-TRUE-app_loop",
+      "from": "apps",
+      "to": "app_loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "app_loop-LAP-app_value",
+      "from": "app_loop",
+      "to": "app_value",
+      "fromPort": "LAP"
+    },
+    {
+      "id": "app_loop-XONG-done",
+      "from": "app_loop",
+      "to": "done",
+      "fromPort": "XONG"
+    },
+    {
+      "id": "app_value-TRUE-app_log",
+      "from": "app_value",
+      "to": "app_log",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "app_log-TRUE-launch",
+      "from": "app_log",
+      "to": "launch",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "launch-TRUE-popup_call",
+      "from": "launch",
+      "to": "popup_call",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "popup_call-TRUE-profile_check",
+      "from": "popup_call",
+      "to": "profile_check",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "profile_check-TRUE-profile_tap",
+      "from": "profile_check",
+      "to": "profile_tap",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "profile_check-FALSE-login_check",
+      "from": "profile_check",
+      "to": "login_check",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "profile_tap-TRUE-login_check",
+      "from": "profile_tap",
+      "to": "login_check",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "login_check-TRUE-accounts_count",
+      "from": "login_check",
+      "to": "accounts_count",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "login_check-FALSE-signup_check",
+      "from": "login_check",
+      "to": "signup_check",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "signup_check-TRUE-signup_login",
+      "from": "signup_check",
+      "to": "signup_login",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "signup_check-FALSE-profile_empty",
+      "from": "signup_check",
+      "to": "profile_empty",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "signup_login-TRUE-accounts_count",
+      "from": "signup_login",
+      "to": "accounts_count",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "profile_empty-TRUE-profile_login",
+      "from": "profile_empty",
+      "to": "profile_login",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "profile_empty-FALSE-logged_in",
+      "from": "profile_empty",
+      "to": "logged_in",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "profile_login-TRUE-signup_check",
+      "from": "profile_login",
+      "to": "signup_check",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "logged_in-TRUE-videos_fetch",
+      "from": "logged_in",
+      "to": "videos_fetch",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "logged_in-FALSE-unknown_page",
+      "from": "logged_in",
+      "to": "unknown_page",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "unknown_page-TRUE-app_loop",
+      "from": "unknown_page",
+      "to": "app_loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "account_loop-LAP-account_value",
+      "from": "account_loop",
+      "to": "account_value",
+      "fromPort": "LAP"
+    },
+    {
+      "id": "no_account-TRUE-app_loop",
+      "from": "no_account",
+      "to": "app_loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "account_value-TRUE-account_live",
+      "from": "account_value",
+      "to": "account_live",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "account_live-TRUE-username_ok",
+      "from": "account_live",
+      "to": "username_ok",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "account_live-FALSE-account_status_empty",
+      "from": "account_live",
+      "to": "account_status_empty",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "account_status_empty-TRUE-username_ok",
+      "from": "account_status_empty",
+      "to": "username_ok",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "account_status_empty-FALSE-account_loop",
+      "from": "account_status_empty",
+      "to": "account_loop",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "username_ok-TRUE-password_ok",
+      "from": "username_ok",
+      "to": "password_ok",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "username_ok-FALSE-account_loop",
+      "from": "username_ok",
+      "to": "account_loop",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "password_ok-TRUE-method",
+      "from": "password_ok",
+      "to": "method",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "password_ok-FALSE-account_loop",
+      "from": "password_ok",
+      "to": "account_loop",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "method-TRUE-email_tab",
+      "from": "method",
+      "to": "email_tab",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "email_tab-TRUE-username_input",
+      "from": "email_tab",
+      "to": "username_input",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "username_input-TRUE-user_continue",
+      "from": "username_input",
+      "to": "user_continue",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "user_continue-TRUE-password_page",
+      "from": "user_continue",
+      "to": "password_page",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "password_page-TRUE-password_input",
+      "from": "password_page",
+      "to": "password_input",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "password_page-FALSE-challenge_log",
+      "from": "password_page",
+      "to": "challenge_log",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "password_input-TRUE-pass_continue",
+      "from": "password_input",
+      "to": "pass_continue",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "pass_continue-TRUE-rate_limit",
+      "from": "pass_continue",
+      "to": "rate_limit",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "rate_limit-TRUE-rate_log",
+      "from": "rate_limit",
+      "to": "rate_log",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "rate_limit-FALSE-post_login",
+      "from": "rate_limit",
+      "to": "post_login",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "rate_log-TRUE-error_end",
+      "from": "rate_log",
+      "to": "error_end",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "post_login-TRUE-login_break-success",
+      "from": "post_login",
+      "to": "login_set",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "post_login-FALSE-post_home",
+      "from": "post_login",
+      "to": "post_home",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "post_home-TRUE-post_profile",
+      "from": "post_home",
+      "to": "post_profile",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "post_home-FALSE-challenge_log",
+      "from": "post_home",
+      "to": "challenge_log",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "post_profile-TRUE-post_profile_ok",
+      "from": "post_profile",
+      "to": "post_profile_ok",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "post_profile_ok-TRUE-login_break-success",
+      "from": "post_profile_ok",
+      "to": "login_set",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "post_profile_ok-FALSE-challenge_log",
+      "from": "post_profile_ok",
+      "to": "challenge_log",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "challenge_log-TRUE-error_end",
+      "from": "challenge_log",
+      "to": "error_end",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "accounts_count-TRUE-login_init",
+      "from": "accounts_count",
+      "to": "login_init",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "login_init-TRUE-account_loop",
+      "from": "login_init",
+      "to": "account_loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "account_loop-XONG-login_done",
+      "from": "account_loop",
+      "to": "login_done",
+      "fromPort": "XONG"
+    },
+    {
+      "id": "login_done-TRUE-videos_fetch",
+      "from": "login_done",
+      "to": "videos_fetch",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "login_done-FALSE-no_account",
+      "from": "login_done",
+      "to": "no_account",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "login_set-TRUE-login_break",
+      "from": "login_set",
+      "to": "login_break",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "videos_fetch-THANH_CONG-video_count",
+      "from": "videos_fetch",
+      "to": "video_count",
+      "fromPort": "THANH_CONG"
+    },
+    {
+      "id": "videos_fetch-THAT_BAI-api_fail",
+      "from": "videos_fetch",
+      "to": "api_fail",
+      "fromPort": "THAT_BAI"
+    },
+    {
+      "id": "api_fail-TRUE-app_loop",
+      "from": "api_fail",
+      "to": "app_loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "video_count-TRUE-video_loop",
+      "from": "video_count",
+      "to": "video_loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "video_loop-LAP-video_limit",
+      "from": "video_loop",
+      "to": "video_limit",
+      "fromPort": "LAP"
+    },
+    {
+      "id": "video_loop-XONG-app_loop",
+      "from": "video_loop",
+      "to": "app_loop",
+      "fromPort": "XONG"
+    },
+    {
+      "id": "video_limit-TRUE-video_value",
+      "from": "video_limit",
+      "to": "video_value",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "video_limit-FALSE-video_break",
+      "from": "video_limit",
+      "to": "video_break",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "video_value-TRUE-video_id_ok",
+      "from": "video_value",
+      "to": "video_id_ok",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "video_id_ok-TRUE-video_deeplink",
+      "from": "video_id_ok",
+      "to": "video_deeplink",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "video_id_ok-FALSE-video_url",
+      "from": "video_id_ok",
+      "to": "video_url",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "video_deeplink-TRUE-watch_wait",
+      "from": "video_deeplink",
+      "to": "watch_wait",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "video_deeplink-ERROR-video_url",
+      "from": "video_deeplink",
+      "to": "video_url",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_url-TRUE-watch_wait",
+      "from": "video_url",
+      "to": "watch_wait",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "watch_wait-TRUE-video_back",
+      "from": "watch_wait",
+      "to": "video_back",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "video_back-TRUE-video_loop",
+      "from": "video_back",
+      "to": "video_loop",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "done-TRUE-end",
+      "from": "done",
+      "to": "end",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "error-TRUE-error_end",
+      "from": "error",
+      "to": "error_end",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "popup_start-TRUE-popup_notify",
+      "from": "popup_start",
+      "to": "popup_notify",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "popup_notify-TRUE-popup_later",
+      "from": "popup_notify",
+      "to": "popup_later",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "popup_notify-FALSE-popup_skip",
+      "from": "popup_notify",
+      "to": "popup_skip",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "popup_later-TRUE-popup_skip",
+      "from": "popup_later",
+      "to": "popup_skip",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "popup_skip-TRUE-popup_skip_tap",
+      "from": "popup_skip",
+      "to": "popup_skip_tap",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "popup_skip-FALSE-popup_return",
+      "from": "popup_skip",
+      "to": "popup_return",
+      "fromPort": "FALSE"
+    },
+    {
+      "id": "popup_skip_tap-TRUE-popup_return",
+      "from": "popup_skip_tap",
+      "to": "popup_return",
+      "fromPort": "TRUE"
+    },
+    {
+      "id": "intro-ERROR-error",
+      "from": "intro",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "apps-ERROR-error",
+      "from": "apps",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "app_loop-ERROR-error",
+      "from": "app_loop",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "app_value-ERROR-error",
+      "from": "app_value",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "app_log-ERROR-error",
+      "from": "app_log",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "launch-ERROR-error",
+      "from": "launch",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "popup_call-ERROR-error",
+      "from": "popup_call",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "profile_check-ERROR-error",
+      "from": "profile_check",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "profile_tap-ERROR-error",
+      "from": "profile_tap",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "login_check-ERROR-error",
+      "from": "login_check",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "signup_check-ERROR-error",
+      "from": "signup_check",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "signup_login-ERROR-error",
+      "from": "signup_login",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "profile_empty-ERROR-error",
+      "from": "profile_empty",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "profile_login-ERROR-error",
+      "from": "profile_login",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "logged_in-ERROR-error",
+      "from": "logged_in",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "unknown_page-ERROR-error",
+      "from": "unknown_page",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "accounts_count-ERROR-error",
+      "from": "accounts_count",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "account_loop-ERROR-error",
+      "from": "account_loop",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "account_value-ERROR-error",
+      "from": "account_value",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "account_live-ERROR-error",
+      "from": "account_live",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "account_status_empty-ERROR-error",
+      "from": "account_status_empty",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "username_ok-ERROR-error",
+      "from": "username_ok",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "password_ok-ERROR-error",
+      "from": "password_ok",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "method-ERROR-error",
+      "from": "method",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "email_tab-ERROR-error",
+      "from": "email_tab",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "username_input-ERROR-error",
+      "from": "username_input",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "user_continue-ERROR-error",
+      "from": "user_continue",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "password_page-ERROR-error",
+      "from": "password_page",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "password_input-ERROR-error",
+      "from": "password_input",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "pass_continue-ERROR-error",
+      "from": "pass_continue",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "rate_limit-ERROR-error",
+      "from": "rate_limit",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "rate_log-ERROR-error",
+      "from": "rate_log",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "post_login-ERROR-error",
+      "from": "post_login",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "post_home-ERROR-error",
+      "from": "post_home",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "post_profile-ERROR-error",
+      "from": "post_profile",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "post_profile_ok-ERROR-error",
+      "from": "post_profile_ok",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "challenge_log-ERROR-error",
+      "from": "challenge_log",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "login_break-ERROR-error",
+      "from": "login_break",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "no_account-ERROR-error",
+      "from": "no_account",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "videos_fetch-ERROR-error",
+      "from": "videos_fetch",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_count-ERROR-error",
+      "from": "video_count",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_loop-ERROR-error",
+      "from": "video_loop",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_limit-ERROR-error",
+      "from": "video_limit",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_break-ERROR-error",
+      "from": "video_break",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_value-ERROR-error",
+      "from": "video_value",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_id_ok-ERROR-error",
+      "from": "video_id_ok",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_url-ERROR-error",
+      "from": "video_url",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "watch_wait-ERROR-error",
+      "from": "watch_wait",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "video_back-ERROR-error",
+      "from": "video_back",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "api_fail-ERROR-error",
+      "from": "api_fail",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "done-ERROR-error",
+      "from": "done",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "error-ERROR-error",
+      "from": "error",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "popup_notify-ERROR-error",
+      "from": "popup_notify",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "popup_later-ERROR-error",
+      "from": "popup_later",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "popup_skip-ERROR-error",
+      "from": "popup_skip",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "popup_skip_tap-ERROR-error",
+      "from": "popup_skip_tap",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "login_init-ERROR-error",
+      "from": "login_init",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "login_set-ERROR-error",
+      "from": "login_set",
+      "to": "error",
+      "fromPort": "ERROR"
+    },
+    {
+      "id": "login_done-ERROR-error",
+      "from": "login_done",
+      "to": "error",
+      "fromPort": "ERROR"
+    }
+  ],
+  "variables": [
+    {
+      "name": "selected_tiktok_apps",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "selected_apps",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "tiktok_apps",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "accounts",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "accounts_json",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "raw_accounts",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "account_usernames",
+      "type": "Runtime",
+      "value": "[]"
+    },
+    {
+      "name": "username",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "password",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "twoFa",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "two_fa",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "server_ip",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "device_id",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "device_name",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "battery",
+      "type": "Runtime",
+      "value": ""
+    },
+    {
+      "name": "MAX_VIDEOS_PER_APP",
+      "type": "Static",
+      "value": "2"
+    },
+    {
+      "name": "OPEN_LINK_DELAY_MS",
+      "type": "Static",
+      "value": "2000"
+    },
+    {
+      "name": "VIDEO_LOAD_DELAY_MS",
+      "type": "Static",
+      "value": "5000"
+    },
+    {
+      "name": "WATCH_TIME_MS",
+      "type": "Static",
+      "value": "15000"
+    }
+  ]
+}

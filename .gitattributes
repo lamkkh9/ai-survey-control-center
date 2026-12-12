@@ -1,0 +1,3 @@
+# Keep documentation and Python diffs consistent across Windows and Linux.
+*.md text eol=lf
+*.py text eol=lf

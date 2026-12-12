@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo dõi Android realtime</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #11151b; color: #e6edf3; }
+body { margin: 0; } header { padding: 16px 22px; border-bottom: 1px solid #303944; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+h1 { font-size: 19px; margin: 0; } button { padding: 9px 12px; background: #252e39; color: inherit; border: 1px solid #45515f; border-radius: 5px; cursor: pointer; }
+main { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 20px; padding: 18px 22px; }
+section { min-width: 0; } #screen { width: 100%; max-height: calc(100vh - 150px); object-fit: contain; background: black; display: block; }
+#events { height: calc(100vh - 230px); min-height: 250px; overflow: auto; border-top: 1px solid #303944; padding-top: 8px; }
+.event { white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid #232b35; }
+.error { color: #ffb4b4; } .monitor { color: #91a0b2; } .step { color: #9fdaff; }
+.muted { color: #a6b3c2; font-size: 12px; margin: 8px 0; } #state { font-size: 14px; margin-bottom: 12px; padding: 10px; background: #1a232e; }
+#toolbar { display: flex; gap: 10px; align-items: center; margin: 10px 0; flex-wrap: wrap; } #session { overflow-wrap: anywhere; }
+@media(max-width: 720px) { main { grid-template-columns: 1fr; } #screen { max-height: 55vh; } #events { height: 45vh; } }
+</style>
+<header><h1>Theo dõi Android realtime</h1><span id="device" class="muted">Đang kết nối…</span><button id="stop">Dừng theo dõi</button></header>
+<main>
+<section><img id="screen" alt="Video trực tiếp từ điện thoại"><p id="videoStatus" class="muted"></p><p class="muted">Video liên tục qua ADB. Không dùng UiAutomation và không tự bấm trên điện thoại.</p></section>
+<section><div id="state">Chờ log của app…</div><div id="toolbar"><label><input id="follow" type="checkbox" checked> Tự cuộn log</label><input id="filter" placeholder="Lọc log…"><span id="logStatus" class="muted"></span></div><div id="events" role="log" aria-live="off"></div><p id="session" class="muted"></p><p class="muted">Đóng trang không dừng kịch bản. Nút Dừng theo dõi chỉ dừng bộ quan sát; app Android tiếp tục chạy.</p></section>
+</main>
+<script>
+const token = new URLSearchParams(location.search).get('token');
+const url = (path, extra='') => path + '?token=' + encodeURIComponent(token) + extra;
+const screen = document.getElementById('screen'), events = document.getElementById('events');
+let after = 0, stopped = false;
+screen.src = url('/stream');
+const applyFilter = () => { const value = document.getElementById('filter').value.toLowerCase(); for (const row of events.children) row.hidden = !row.textContent.toLowerCase().includes(value); };
+document.getElementById('filter').oninput = applyFilter;
+async function poll() {
+ if (stopped) return;
+ try {
+  const [statusResponse, logsResponse] = await Promise.all([fetch(url('/api/status')), fetch(url('/api/logs', '&after=' + after))]);
+  if (!statusResponse.ok || !logsResponse.ok) throw Error('Không truy cập được phiên theo dõi');
+  const status = await statusResponse.json(), logs = await logsResponse.json();
+  document.getElementById('device').textContent = status.serial;
+  document.getElementById('videoStatus').textContent = status.video + ' · ' + status.frames + ' khung · Khung cuối: ' + (status.frame_age_seconds ?? 'chưa có') + ' giây trước';
+  document.getElementById('logStatus').textContent = status.logs;
+  document.getElementById('session').textContent = 'Thư mục phiên: ' + status.session + (status.recording ? ' · Đang lưu video và log' : ' · Chỉ lưu log') + ' · ' + (status.bridge || '');
+  if (status.app) document.getElementById('state').textContent = (status.app.serviceConnected ? 'Accessibility đã kết nối' : 'Accessibility chưa kết nối') + ' · ' + (status.app.running ? 'Kịch bản đang chạy' : 'Kịch bản đang dừng') + '\n' + status.app.message;
+  for (const event of logs) {
+   const row = document.createElement('div'); row.className = 'event';
+   if (event.source === 'monitor') row.classList.add('monitor');
+   else if (/ERROR|FAILED|lỗi|thất bại/i.test(event.message)) row.classList.add('error');
+   else if (/Bước \d+/.test(event.message)) row.classList.add('step');
+   const time = new Date(event.time || event.received * 1000).toLocaleTimeString('vi-VN');
+   row.textContent = '[' + time + '] ' + event.message + (event.truncated ? ' [log dài đã rút gọn]' : '');
+   events.appendChild(row); after = Math.max(after, event.cursor);
+  }
+  while (events.children.length > 2000) events.firstChild.remove();
+  applyFilter(); if (document.getElementById('follow').checked) events.scrollTop = events.scrollHeight;
+ } catch (error) { document.getElementById('logStatus').textContent = error.message; }
+ if (!stopped) setTimeout(poll, 700);
+}
+document.getElementById('stop').onclick = async () => {
+ stopped = true; screen.removeAttribute('src');
+ try { await fetch(url('/api/stop'), {method:'POST'}); } catch {}
+ document.getElementById('state').textContent = 'Đã dừng bộ theo dõi. App và kịch bản trên điện thoại không bị dừng.';
+};
+poll();
+</script>
+</html>

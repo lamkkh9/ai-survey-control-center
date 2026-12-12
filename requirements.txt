@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic>=2,<3
+apscheduler>=3.10,<4
+requests
+jsonschema
+playwright

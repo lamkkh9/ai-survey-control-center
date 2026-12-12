@@ -1,0 +1,6025 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FastAPI",
+    "version": "0.1.0",
+    "description": "Web quản lý thiết bị, tài khoản, video và kịch bản no-code; Android lấy cấu hình, nhận snapshot lượt chạy và báo kết quả. Tài liệu đầy đủ trong docs/API.vi.md và docs/WEB_APP.vi.md. Khi bật bảo mật, API quản trị dùng X-Admin-Key; API thiết bị/worker dùng X-Device-Key hoặc X-Admin-Key. Hai khóa chưa cấu hình là chế độ nội bộ tương thích. Xem docs/SECURITY_AND_RELIABILITY.vi.md. Ví dụ dùng dữ liệu giả; không gửi tài khoản thật trong tài liệu."
+  },
+  "paths": {
+    "/api/v1/account/distribute": {
+      "post": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Chia đều tài khoản đã chọn cho máy",
+        "operationId": "distribute_accounts_api_v1_account_distribute_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DistributeAccountsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "account_ids là ID số của tài khoản; device_ids là mã máy chuỗi. Loại trùng giữ thứ tự rồi chia vòng tròn; chỉ cân bằng tập đang chọn, không tính tài khoản đã có sẵn trên máy. Kiểm tra toàn bộ trước khi ghi; thiếu máy/acc trả 404 và không đổi dữ liệu. Trả {status,assigned_count,distribution:[{device_id,count}]}. Có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/account/list": {
+      "get": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Danh sách tài khoản cho web",
+        "operationId": "get_all_accounts_api_v1_account_list_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Platform"
+            },
+            "description": "Mạng xã hội hoặc nền tảng của tài khoản (TIKTOK, FACEBOOK, ZALO, YOUTUBE, INSTAGRAM, OTHER)."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả mảng {id,username,password,pass,two_fa,twoFA,assigned_device,assignedDevice,status}. pass=password, twoFA=two_fa, assignedDevice=assigned_device. Phản hồi có thông tin đăng nhập, không phải chỉ username."
+      }
+    },
+    "/api/v1/account/batch-import": {
+      "post": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Nhập hoặc đồng bộ tài khoản",
+        "operationId": "batch_import_accounts_api_v1_account_batch_import_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "accounts là mảng object tự do: username; pass hoặc password; twoFA hoặc two_fa; assignedDevice hoặc assigned_device; status. Thiếu username bỏ qua. Username có sẵn được cập nhật; pass/2FA rỗng không xóa giá trị cũ; gán máy và trạng thái vẫn cập nhật. status viết hoa, mặc định LIVE; máy mặc định Chưa gán. Trả {status,message}; số trong message là số dòng gửi, không nhất thiết số thêm mới."
+      }
+    },
+    "/api/v1/account/delete/{account_id}": {
+      "delete": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Xóa một tài khoản",
+        "operationId": "delete_account_api_v1_account_delete__account_id__delete",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Account Id"
+            },
+            "description": "ID số bản ghi trong database."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "account_id là Account.id số. 404 nếu không tồn tại. Trả {status,message}. Có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/account/batch-delete": {
+      "post": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Xóa nhiều tài khoản",
+        "operationId": "batch_delete_accounts_api_v1_account_batch_delete_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchDeleteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "ids là mảng Account.id số. Trả {status,message}; số trong message là số ID yêu cầu, không phải số bản ghi thực sự xóa. Có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/account/record-login": {
+      "post": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Android báo đăng nhập thành công",
+        "description": "Cập nhật thời gian last_login cho tài khoản theo username và device_id để luân phiên xoay vòng tài khoản. Trả {status,message,username,last_login,status_account}.",
+        "operationId": "record_account_login_api_v1_account_record_login_post",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordLoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/update-status": {
+      "post": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Android báo trạng thái tài khoản",
+        "description": "Tìm tài khoản theo username và lưu status viết hoa. 404 nếu không có. Trạng thái là chuỗi tự do, không phải enum được backend giới hạn. Trả {status,message}.",
+        "operationId": "update_account_status_api_v1_account_update_status_post",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/update/{account_id}": {
+      "put": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Cập nhật thông tin hoặc trạng thái tài khoản",
+        "operationId": "update_account_api_v1_account_update__account_id__put",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Account Id"
+            },
+            "description": "ID số bản ghi trong database."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị cập nhật thông tin tài khoản theo ID số (username, password, two_fa, platform, assigned_device, status, note). Kiểm tra trùng username nếu đổi username. Trả {status,message,account}. Có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/account/batch-update": {
+      "post": {
+        "tags": [
+          "Account API"
+        ],
+        "summary": "Cập nhật hàng loạt tài khoản",
+        "operationId": "batch_update_accounts_api_v1_account_batch_update_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchUpdateAccountsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị cập nhật trạng thái, nền tảng, thiết bị gán hoặc ghi chú cho danh sách tài khoản theo account_ids. Trả {status,updated_count,message}. Có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/device/list": {
+      "get": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Danh sách thiết bị",
+        "description": "Web đọc toàn bộ thiết bị. Trả mảng {id,device_id,device_name,name,status,battery}; name là bí danh của device_name.",
+        "operationId": "get_devices_api_v1_device_list_get",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/device/update-name/{device_id}": {
+      "put": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Đổi tên thiết bị",
+        "description": "device_id trên đường dẫn này là Device.id số trong database, không phải mã Android. Body name là tên mới, group_name tùy chọn. Trả {status,message,name,group_name}. Header X-Admin-Key được kiểm tra khi server cấu hình khóa.",
+        "operationId": "update_device_name_api_v1_device_update_name__device_id__put",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Device Id"
+            },
+            "description": "Device.id số trong database; KHÔNG truyền device_id Android chuỗi."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDeviceNameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/device/batch-group": {
+      "post": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Gán nhóm cho nhiều thiết bị",
+        "description": "Quản trị gán tên nhóm mới cho danh sách máy theo device_ids. Trả {status,updated_count,group_name}. Có kiểm tra X-Admin-Key.",
+        "operationId": "batch_update_device_group_api_v1_device_batch_group_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchUpdateGroupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/device/groups": {
+      "get": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Danh sách nhóm thiết bị",
+        "description": "Quản trị đọc danh sách các nhóm thiết bị và số lượng máy trong nhóm. Có kiểm tra X-Admin-Key.",
+        "operationId": "get_device_groups_api_v1_device_groups_get",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Tạo nhóm thiết bị mới",
+        "description": "Quản trị tạo nhóm mới để phân loại máy, kiểm tra trùng tên. Trả {status,id,name}. Có kiểm tra X-Admin-Key.",
+        "operationId": "create_device_group_api_v1_device_groups_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDeviceGroupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/device/groups/{group_id}": {
+      "delete": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Xóa nhóm thiết bị",
+        "description": "Quản trị xóa nhóm (không cho xóa Mặc định). Các máy thuộc nhóm bị xóa sẽ tự chuyển về Mặc định. Có kiểm tra X-Admin-Key.",
+        "operationId": "delete_device_group_api_v1_device_groups__group_id__delete",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Group Id"
+            },
+            "description": "ID số bản ghi trong database."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/device/delete/{device_id}": {
+      "delete": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Xóa bản ghi thiết bị",
+        "description": "device_id tại đây là Device.id số. Xóa bản ghi server, không gỡ app trên điện thoại. 404 nếu không có máy. Trả {status,message}. Có kiểm tra X-Admin-Key.",
+        "operationId": "delete_device_api_v1_device_delete__device_id__delete",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Device Id"
+            },
+            "description": "Device.id số trong database; KHÔNG truyền device_id Android chuỗi."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/device/register": {
+      "post": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Android đăng ký hoặc cập nhật pin",
+        "description": "device_id là mã định danh Android. Máy mới: status=success,is_new=true; máy cũ: status=exist,is_new=false. data gồm id,device_id,device_name,status,battery. Máy cũ không đổi tên theo body; trạng thái chuyển ACTIVE. Không cập nhật last_active_at ở endpoint này.",
+        "operationId": "register_device_api_v1_device_register_post",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/device/get-config/{device_id}": {
+      "get": {
+        "tags": [
+          "Device & Client API"
+        ],
+        "summary": "Android lấy cấu hình và một kịch bản được chọn",
+        "description": "Tra bằng Device.device_id chuỗi; đồng thời cập nhật last_active_at/ACTIVE. Trả {status,device_info,settings,scenario,total_accounts,accounts}. accounts gồm id,username,password,two_fa,status, lọc theo assigned_device bằng mã hoặc tên máy cũ. scenario là null nếu chưa chọn; -1/use_app_default=true/document=null chạy mã mặc định; ID dương chứa document no-code. Ưu tiên máy rồi cấu hình toàn cục, không tự chọn kịch bản mới nhất. settings lấy bản ghi ID lớn nhất.",
+        "operationId": "get_device_config_by_id_api_v1_device_get_config__device_id__get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/setting/list": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Đọc cấu hình chạy",
+        "operationId": "get_settings_api_v1_setting_list_get",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả mảng gồm bản ghi Setting đầu tiên; nếu chưa có tự tạo ID 1 với mặc định. Trường trả về: id,setting_name,open_link_delay,video_load_delay,watch_time_min,watch_time_max,views_before_rest,rest_time_minutes,max_views_per_video,default_scenario_id."
+      }
+    },
+    "/api/v1/setting/update/{setting_id}": {
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Lưu cấu hình chạy",
+        "operationId": "update_setting_api_v1_setting_update__setting_id__put",
+        "parameters": [
+          {
+            "name": "setting_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Setting Id"
+            },
+            "description": "ID số bản ghi trong database."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSettingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Upsert theo ID số. Trường thời gian mặc định dùng giây, riêng nghỉ dùng phút. watch_time_max >= watch_time_min khi cả hai được gửi khác null. Trường bỏ sót có mặc định model và vẫn có thể ghi lại mặc định; không phải PATCH chỉ cập nhật trường gửi. default_scenario_id bỏ sót cũng thành null. Trả {status,message}; có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/setting/view-proxies": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Thông tin danh sách proxy check view",
+        "operationId": "get_view_proxies_api_v1_setting_view_proxies_get",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Chỉ quản trị đọc số lượng, địa chỉ host:port và cờ có user/pass; không trả tài khoản hay mật khẩu. Không nằm trong cấu hình gửi Android/client."
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Lưu danh sách proxy HTTP check view",
+        "operationId": "update_view_proxies_api_v1_setting_view_proxies_put",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ViewProxyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị thay thế danh sách, mỗi dòng ip:port hoặc ip:port:user:pass; tối đa 200 proxy, bỏ dòng trống/trùng. Chuỗi rỗng xóa danh sách. Lưu file riêng .runtime, dùng chung backend/tool trên cùng máy, chọn lần lượt nhưng vẫn giới hạn một request/giây. Không trả lại bí mật."
+      }
+    },
+    "/api/v1/video/batch-import": {
+      "post": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Nhập video hàng loạt",
+        "operationId": "batch_import_videos_api_v1_video_batch_import_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoBatchImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "videos_data: mỗi dòng URL HTTPS TikTok|View cần thêm, số nguyên dương. Lưu initial_views lúc nhập và requested_views cần thêm; target_views = initial_views + requested_views. current_views được cập nhật độc lập; đạt target_views thì COMPLETED. setting_id mặc định 1. Gọi TikWM lấy current_views trước khi lưu, xác định video_id từ đường dẫn /video/ hoặc metadata cho link rút gọn; bỏ query khi lấy ID. Video mới bắt đầu PROCESSING. Ghi ViewLog làm mốc ban đầu. Nếu bất kỳ dòng nào không lấy được metadata/view: HTTP 502 kèm số dòng, không lưu cả lô; không thay lỗi bằng 0. Số view 0 hợp lệ vẫn được lưu. Bỏ trùng theo mã video và link trong cùng lô hoặc đã có; không cộng thêm target của video cũ. proxy_url HTTP(S) tùy chọn, điều tiết TikWM tối thiểu 1 giây/request dùng chung trên cùng máy chủ với tool check view. Trả {status,count,skipped_duplicates,duplicates,imported,message}. Web dùng import-jobs để không chờ HTTP lâu."
+      }
+    },
+    "/api/v1/video/partner/add-video": {
+      "post": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Đối tác thêm video",
+        "operationId": "partner_add_video_api_v1_video_partner_add_video_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAddVideoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "partner_key được kiểm tra nếu server có PARTNER_API_KEY. videos gồm url,current_views>=0,target_views>0. Trả {status,message,data:[{video_id,url,current_views,target_views}]}. ID lấy từ đoạn cuối URL; không loại trùng."
+      }
+    },
+    "/api/v1/video/uncompleted": {
+      "get": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Android/tool lấy video chưa hoàn thành",
+        "operationId": "get_uncompleted_videos_api_v1_video_uncompleted_get",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả {status,total,videos}. Lọc current_views < target_views, status khác COMPLETED và BANNED. Mỗi video: id,video_id,url,initial_views,requested_views,target_views,current_views,status,created_at. total là số video trả về, không phải lượt xem."
+      }
+    },
+    "/api/v1/video/list": {
+      "get": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Web lấy toàn bộ video",
+        "operationId": "get_all_videos_api_v1_video_list_get",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả mảng video, ID database giảm dần. Mỗi item: id,video_id,url,initial_views,requested_views,target_views,current_views,status,created_at,completed_at. Thời gian có thể null; là chuỗi thời gian server không kèm múi giờ."
+      }
+    },
+    "/api/v1/video/update-views": {
+      "post": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Tool báo số view thực tế",
+        "operationId": "update_video_views_api_v1_video_update_views_post",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVideoViewsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Tra bằng Video.video_id chuỗi, không dùng Video.id số. current_views là tổng hiện tại, không phải số cộng thêm. status=BANNED chỉ đổi trạng thái; các status khác không được gán tùy ý: backend tính COMPLETED nếu đủ target, còn lại PROCESSING, đồng thời ghi ViewLog. Trả {status,video_id,current_views,initial_views,requested_views,target_views,video_status}. 404 nếu thiếu video."
+      }
+    },
+    "/api/v1/video/speed-stats": {
+      "get": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Thống kê tăng view theo thời gian",
+        "operationId": "get_video_speed_stats_api_v1_video_speed_stats_get",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả {status,gain_5m,gain_15m,gain_30m,gain_60m}. Mỗi gain là tổng max(0,current_views-mốc lịch sử gần nhất trước thời điểm), không phải view/phút. Không có mốc lịch sử thì video đó không đóng góp."
+      }
+    },
+    "/api/v1/video/batch-status": {
+      "post": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Android kiểm tra trạng thái nhiều video",
+        "operationId": "check_batch_video_status_api_v1_video_batch_status_post",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchStatusCheckRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "video_ids có thể là ID hoặc URL; lấy đoạn cuối làm ID. Trả {status,total_requested,data}. Item tìm thấy: video_id,url,current_views,initial_views,requested_views,target_views,progress_percent,status,created_at,completed_at. progress_percent tính phần tăng từ initial_views / requested_views, có thể >100. Không tìm thấy: video_id,status=NOT_FOUND,message. ID trùng trong yêu cầu vẫn có thể tạo kết quả trùng."
+      }
+    },
+    "/api/v1/video/delete/{video_id}": {
+      "delete": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Xóa video theo ID database",
+        "operationId": "delete_video_api_v1_video_delete__video_id__delete",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Video Id"
+            },
+            "description": "Video.id số trong database; KHÔNG truyền mã video TikTok."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "video_id tại đường dẫn là Video.id số, khác video_id TikTok trong update-views. Trả {status,message}. Có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/video/import-jobs": {
+      "post": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Nhập video và check view chạy nền",
+        "operationId": "start_video_import_api_v1_video_import_jobs_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoBatchImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị gửi tối đa 500 dòng Link|View cần thêm và proxy_url HTTP(S) tùy chọn; trả 202 với id theo dõi. Bỏ trùng theo video_id, kiểm tra view trước khi lưu; tối đa 8 job chờ/đang chạy. Proxy không trả lại trong job. Giới hạn TikWM ít nhất 1 giây/request, retry tối đa 3 lần khi bị hạn chế."
+      }
+    },
+    "/api/v1/video/import-jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "Tiến độ nhập video",
+        "operationId": "get_video_import_api_v1_video_import_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            },
+            "description": ""
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị đọc QUEUED/RUNNING/SUCCEEDED/FAILED, checked/total/duplicates và result/error. Job ở RAM, restart trả 404; nhập lại sẽ bỏ video đã có. Không chứa cấu hình proxy."
+      }
+    },
+    "/api/v1/tool/pending-videos": {
+      "get": {
+        "tags": [
+          "Tool Integration"
+        ],
+        "summary": "Tích hợp tool: video PROCESSING",
+        "operationId": "get_pending_videos_api_v1_tool_pending_videos_get",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả mảng {id,video_id,url,target_views,current_views}, chỉ lọc status=PROCESSING. Khác bộ lọc video/uncompleted."
+      }
+    },
+    "/api/v1/tool/update-real-views": {
+      "post": {
+        "tags": [
+          "Tool Integration"
+        ],
+        "summary": "Tích hợp tool: cập nhật view theo ID database",
+        "operationId": "update_real_views_api_v1_tool_update_real_views_post",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRealViewsReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "updates[].video_id là Video.id số dù tên giống ID TikTok; real_views là tổng view hiện tại. Xử lý video tồn tại và cập nhật các đơn cùng mã TikTok. added_views là tổng phần tăng không âm và cộng vào DailyViewsLog; đủ target chuyển COMPLETED. real_views phải là số nguyên không âm. Cả hai API cập nhật view dùng cùng lịch sử và thống kê ngày; cập nhật mọi đơn cùng video. Trả {status,added_views}. Tool tool_check_view.py hiện dùng video/update-views, không dùng endpoint này."
+      }
+    },
+    "/api/v1/tool/check-video-view": {
+      "post": {
+        "tags": [
+          "Tool Integration"
+        ],
+        "summary": "Tool lấy view qua proxy trên backend",
+        "operationId": "check_video_view_api_v1_tool_check_video_view_post",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckVideoViewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Khóa client/admin. Nhận URL HTTPS TikTok, backend dùng danh sách proxy Settings và bộ giới hạn chung rồi trả video_id/current_views. Không truyền bí mật proxy cho tool. Lỗi 502 giữ view cũ, không coi là 0/BANNED."
+      }
+    },
+    "/api/v1/scenario/example/e2e": {
+      "get": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Tải mẫu E2E",
+        "operationId": "get_e2e_example_api_v1_scenario_example_e2e_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "description": "Trả document mẫu HTTP, FOR, hàm con từ examples/scenario-e2e.json; không tạo hoặc chạy kịch bản."
+      }
+    },
+    "/api/v1/scenario/example/data": {
+      "get": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Dữ liệu HTTP giả lập cho mẫu",
+        "operationId": "get_e2e_data_api_v1_scenario_example_data_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "description": "Trả {rounds:4,expected_sum:6}; phục vụ kiểm thử nội bộ, không phải cấu hình chạy thiết bị."
+      }
+    },
+    "/api/v1/scenario/list": {
+      "get": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Web lấy danh sách kịch bản",
+        "operationId": "get_scenario_list_api_v1_scenario_list_get",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ScenarioSummaryResponse"
+                  },
+                  "title": "Response Get Scenario List Api V1 Scenario List Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả mảng {id,name,updated_at}, không có document. Đồng bộ file kich_ban vào DB trước khi đọc. id trả chuỗi."
+      }
+    },
+    "/api/v1/scenario/list-full": {
+      "get": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Developer app tải toàn bộ kịch bản",
+        "description": "Trả {status:success,data:[{id,name,document,updated_at}]}, không phải mảng trực tiếp. App chỉ gọi khi chế độ Developer được mở. Cần khóa client hoặc admin khi bật bảo mật. Cờ Developer vẫn do app thực thi.",
+        "operationId": "get_scenario_list_full_api_v1_scenario_list_full_get",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenario/get/{scenario_id}": {
+      "get": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Đọc chi tiết một kịch bản",
+        "operationId": "get_scenario_detail_api_v1_scenario_get__scenario_id__get",
+        "parameters": [
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Scenario Id"
+            },
+            "description": "ID số kịch bản no-code lưu trên server; runs/start yêu cầu kịch bản tồn tại, không nhận sentinel -1."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "scenario_id trên đường dẫn là số; trả {id,name,document,updated_at}, id trong response là chuỗi. 404 nếu không có."
+      }
+    },
+    "/api/v1/scenario/export/{scenario_id}": {
+      "get": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Xuất kịch bản thành file JSON tải về",
+        "description": "Khóa client hoặc admin. Tải về file JSON kịch bản (document) kèm header attachment để máy khách tự động download.",
+        "operationId": "export_scenario_file_api_v1_scenario_export__scenario_id__get",
+        "parameters": [
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Scenario Id"
+            },
+            "description": "ID số kịch bản no-code lưu trên server; runs/start yêu cầu kịch bản tồn tại, không nhận sentinel -1."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenario/latest": {
+      "get": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Đọc kịch bản cập nhật mới nhất",
+        "operationId": "get_latest_scenario_api_v1_scenario_latest_get",
+        "parameters": [
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả {id,name,document,updated_at}; app chế độ thường không dùng API này để tự chọn kịch bản. 404 nếu danh sách rỗng."
+      }
+    },
+    "/api/v1/scenario/create": {
+      "post": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Tạo kịch bản no-code",
+        "operationId": "create_scenario_api_v1_scenario_create_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Body là document schemaVersion=2. Backend cấp id mới, kiểm tra tên không trùng sau chuẩn hóa khoảng trắng/chữ hoa. Lưu DB và kich_ban/{id}.json. Cho lưu bản nháp chưa nối đủ dây. HTTP 201 trả {id,updated_at}; 409 trùng tên, 422 contract sai."
+      }
+    },
+    "/api/v1/scenario/update/{scenario_id}": {
+      "put": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Lưu toàn bộ kịch bản",
+        "operationId": "update_scenario_api_v1_scenario_update__scenario_id__put",
+        "parameters": [
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Scenario Id"
+            },
+            "description": "ID số kịch bản no-code lưu trên server; runs/start yêu cầu kịch bản tồn tại, không nhận sentinel -1."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Body thay thế document. expectedUpdatedAt lấy từ updated_at của bản đọc: khác phiên bản trả 409 để giữ bản nháp. Client cũ bỏ trường này vẫn được chấp nhận. updatedAt trong document không thay thế token này. Trả {status,id,updated_at}. 404 không có; 422 sai contract."
+      }
+    },
+    "/api/v1/scenario/rename/{scenario_id}": {
+      "put": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Đổi tên kịch bản",
+        "operationId": "rename_scenario_api_v1_scenario_rename__scenario_id__put",
+        "parameters": [
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Scenario Id"
+            },
+            "description": "ID số kịch bản no-code lưu trên server; runs/start yêu cầu kịch bản tồn tại, không nhận sentinel -1."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioRenameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Body name. Kiểm tra trùng tên, sửa DB và file. Trả {status,id,name,updated_at}; 404 không có, 409 trùng tên."
+      }
+    },
+    "/api/v1/scenario/delete/{scenario_id}": {
+      "delete": {
+        "tags": [
+          "Scenario Automation"
+        ],
+        "summary": "Xóa kịch bản",
+        "operationId": "delete_scenario_api_v1_scenario_delete__scenario_id__delete",
+        "parameters": [
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Scenario Id"
+            },
+            "description": "ID số kịch bản no-code lưu trên server; runs/start yêu cầu kịch bản tồn tại, không nhận sentinel -1."
+          },
+          {
+            "name": "expectedUpdatedAt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Phiên bản đã mở, để tránh xóa bản vừa được sửa ở nơi khác.",
+              "title": "Expectedupdatedat"
+            },
+            "description": "Phiên bản server từ updated_at của lần đọc. Gửi khi update để phát hiện thay đổi đồng thời (409)."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị xóa sau xác nhận của web; expectedUpdatedAt tùy chọn chống xóa bản đã sửa. Chặn nếu có lượt QUEUED/RUNNING hoặc kịch bản khác gọi tới. Bỏ gán Device và Setting mặc định, giữ snapshot lịch sử. File JSON và bản tên legacy chuyển vào kich_ban/.deleted để không bị đồng bộ nhập lại; một worker đồng bộ thao tác file/DB bằng khóa tiến trình."
+      }
+    },
+    "/api/v1/runs/start": {
+      "post": {
+        "tags": [
+          "Scenario execution"
+        ],
+        "summary": "Web gửi lượt chạy cho thiết bị",
+        "operationId": "start_api_v1_runs_start_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Kiểm tra graph có thể chạy; lưu snapshot document rồi tạo UUID trạng thái QUEUED, đồng thời gán Device.scenario_id. 409 nếu máy đã có QUEUED/RUNNING. Trả {id,device_id,scenario_id,status,message}. Có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/runs/next/{device_id}": {
+      "get": {
+        "tags": [
+          "Scenario execution"
+        ],
+        "summary": "Android nhận và claim lượt chạy",
+        "operationId": "next_run_api_v1_runs_next__device_id__get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "GET có thay đổi trạng thái: QUEUED→RUNNING theo claim nguyên tử, không tự phát lại. Trả {run:null} khi không có; hoặc run gồm id,device_id,scenario_id,status,message,name,document snapshot. Cập nhật last_active_at. App Developer không nhận lượt mới qua API này."
+      }
+    },
+    "/api/v1/runs/{run_id}/heartbeat": {
+      "post": {
+        "tags": [
+          "Scenario execution"
+        ],
+        "summary": "Thiết bị báo còn đang chạy",
+        "operationId": "heartbeat_api_v1_runs__run_id__heartbeat_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            },
+            "description": "UUID lượt chạy do runs/start cấp; không phải ID kịch bản."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeartbeatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Nhận {device_id}; cập nhật thời gian liên lạc cho lượt RUNNING. Trả trạng thái hiện tại, updated_at và needs_attention. CANCELLED không được hồi sinh. Quá 120 giây không heartbeat mặc định, needs_attention=true; không tự chạy lại hoặc mở khóa lượt mới. Cần X-Device-Key hoặc X-Admin-Key khi bật bảo mật."
+      }
+    },
+    "/api/v1/runs/{run_id}/report": {
+      "post": {
+        "tags": [
+          "Scenario execution"
+        ],
+        "summary": "Android báo kết quả lượt chạy",
+        "operationId": "report_api_v1_runs__run_id__report_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            },
+            "description": "UUID lượt chạy do runs/start cấp; không phải ID kịch bản."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "device_id phải khớp máy của lượt. status chỉ SUCCEEDED/FAILED/CANCELLED; message tối đa 2000 ký tự. Chỉ kết thúc RUNNING; gửi lại cùng trạng thái được chấp nhận, trạng thái xung đột trả 409. Lượt đã CANCELLED giữ nguyên. Trả {id,device_id,scenario_id,status,message}."
+      }
+    },
+    "/api/v1/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "Scenario execution"
+        ],
+        "summary": "Web/app đọc trạng thái lượt chạy",
+        "operationId": "get_run_api_v1_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            },
+            "description": "UUID lượt chạy do runs/start cấp; không phải ID kịch bản."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả {id,device_id,scenario_id,status,message}; không có log từng card hoặc document. 404 nếu không có."
+      },
+      "delete": {
+        "tags": [
+          "Scenario execution"
+        ],
+        "summary": "Yêu cầu hủy lượt chạy",
+        "operationId": "cancel_api_v1_runs__run_id__delete",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            },
+            "description": "UUID lượt chạy do runs/start cấp; không phải ID kịch bản."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "QUEUED/RUNNING chuyển CANCELLED; các trạng thái kết thúc khác giữ nguyên. Không xóa bản ghi. App cần poll trạng thái để dừng thực thi; server không điều khiển trực tiếp Accessibility. Trả {id,device_id,scenario_id,status,message}. Có kiểm tra X-Admin-Key."
+      }
+    },
+    "/api/v1/ai-scenarios/providers": {
+      "get": {
+        "tags": [
+          "AI scenarios"
+        ],
+        "summary": "Web kiểm tra cấu hình AI",
+        "operationId": "providers_api_v1_ai_scenarios_providers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "description": "Trả {openai:{configured,model},gemini:{configured,model}}. configured=true khi server có cả key và model; không trả khóa. Không bảo đảm khóa còn hạn mức hoặc gọi provider sẽ thành công."
+      }
+    },
+    "/api/v1/ai-scenarios/generate": {
+      "post": {
+        "tags": [
+          "AI scenarios"
+        ],
+        "summary": "AI tạo bản nháp kịch bản",
+        "operationId": "generate_api_v1_ai_scenarios_generate_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Trả {message,questions,warnings,document}. document=null khi cần hỏi thêm; nếu có document thì id=null, giới hạn 150 card/400 dây. Không tự lưu/chạy. Tối đa 2 yêu cầu đồng thời, context sau che trường bí mật có tên nhận diện được <=100000 ký tự. Có kiểm tra X-Admin-Key; lỗi 413 context lớn,429 bận,503 chưa cấu hình,502 provider/contract lỗi."
+      }
+    },
+    "/api/v1/monitor/{device_id}/watch": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Mở trình xem",
+        "operationId": "watch_api_v1_monitor__device_id__watch_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị cấp vé xem riêng cho máy, hạn 120 giây; trả stream_url và trạng thái."
+      }
+    },
+    "/api/v1/monitor/{device_id}/request": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Yêu cầu chia sẻ",
+        "operationId": "request_monitor_api_v1_monitor__device_id__request_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MonitorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị chọn source remote hoặc adb. Remote vẫn cần người dùng đồng ý MediaProjection trên điện thoại."
+      }
+    },
+    "/api/v1/monitor/{device_id}/status": {
+      "get": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Trạng thái theo dõi",
+        "operationId": "status_api_v1_monitor__device_id__status_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị đọc nguồn phát, độ mới khung hình và trạng thái phiên."
+      }
+    },
+    "/api/v1/monitor/{device_id}/logs": {
+      "get": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Đọc log realtime",
+        "operationId": "logs_api_v1_monitor__device_id__logs_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "After"
+            },
+            "description": ""
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị lấy tối đa bộ đệm 1500 log, after là cursor đã nhận; cursor trả về chỉ tới log đã giao."
+      }
+    },
+    "/api/v1/monitor/{device_id}/stop": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Dừng chia sẻ",
+        "operationId": "stop_api_v1_monitor__device_id__stop_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị thu hồi token và xóa hình hiện tại; không dừng kịch bản tự động."
+      }
+    },
+    "/api/v1/monitor/{device_id}/control": {
+      "get": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Điện thoại đọc yêu cầu",
+        "operationId": "control_api_v1_monitor__device_id__control_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Khóa client; trả requested, source và upload_token riêng cho máy. Chỉ dành nhóm thiết bị tin cậy dùng chung khóa."
+      }
+    },
+    "/api/v1/monitor/{device_id}/bridge": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Mở cầu nối ADB",
+        "operationId": "open_bridge_api_v1_monitor__device_id__bridge_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Khóa client; cấp token phát ADB cho máy đã đăng ký, từ chối nếu đang chia sẻ remote."
+      }
+    },
+    "/api/v1/monitor/{device_id}/remote": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Điện thoại mở chia sẻ",
+        "operationId": "open_remote_api_v1_monitor__device_id__remote_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Device-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Key"
+            },
+            "description": "Khóa client thiết bị/worker cấu hình bằng DEVICE_API_KEY; bắt buộc khi server bật bảo mật và không cung cấp khóa admin hợp lệ."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Khóa client; cấp token remote trước hộp thoại xin phép hệ điều hành. Không tự cấp quyền quay màn hình."
+      }
+    },
+    "/api/v1/monitor/{device_id}/frame": {
+      "put": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Gửi khung hình",
+        "operationId": "frame_api_v1_monitor__device_id__frame_put",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Monitor-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Monitor-Token"
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "X-Monitor-Token riêng máy; JPEG tối đa 512 KB, lưu bộ nhớ tạm."
+      }
+    },
+    "/api/v1/monitor/{device_id}/events": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Gửi log",
+        "operationId": "events_api_v1_monitor__device_id__events_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Monitor-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Monitor-Token"
+            },
+            "description": ""
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MonitorLogBatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "X-Monitor-Token riêng máy; tối đa 100 sự kiện đã che bí mật. deviceId nếu có phải khớp máy."
+      }
+    },
+    "/api/v1/monitor/{device_id}/publisher-stop": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Người phát dừng",
+        "operationId": "publisher_stop_api_v1_monitor__device_id__publisher_stop_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Monitor-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Monitor-Token"
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "X-Monitor-Token còn hiệu lực; thu hồi phiên hiện tại."
+      }
+    },
+    "/api/v1/monitor/{device_id}/stream": {
+      "get": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Luồng MJPEG",
+        "operationId": "stream_api_v1_monitor__device_id__stream_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "ticket",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket"
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Vé ticket riêng máy từ watch, hạn 120 giây. Trình xem phải gia hạn; không dùng khóa quản trị trong URL."
+      }
+    },
+    "/api/v1/monitor/{device_id}/input-mode": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Bật tắt điều khiển tay",
+        "operationId": "input_mode_api_v1_monitor__device_id__input_mode_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InputMode"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị bật chế độ tay khi đang có hình mới; Android 1.4 tạm dừng kịch bản ở điểm an toàn và giữ trạng thái; tắt để tiếp tục. Đổi phiên xóa lệnh."
+      }
+    },
+    "/api/v1/monitor/{device_id}/input": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Gửi thao tác từ xa",
+        "operationId": "send_input_api_v1_monitor__device_id__input_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Admin-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Key"
+            },
+            "description": "Khóa admin gửi qua header. Chỉ bắt buộc về mặt thực thi nếu server cấu hình ADMIN_API_KEY; OpenAPI có thể hiển thị optional."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InputCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quản trị gửi chạm/vuốt/nhập/Back/Home/Recents. Cần máy sẵn sàng và khung mới. Một lệnh mỗi lần, TTL 8 giây, không tự phát lại."
+      }
+    },
+    "/api/v1/monitor/{device_id}/input-next": {
+      "get": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Android nhận một lệnh",
+        "operationId": "input_next_api_v1_monitor__device_id__input_next_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Monitor-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Monitor-Token"
+            },
+            "description": ""
+          },
+          {
+            "name": "X-Input-Epoch",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Input-Epoch"
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Token phát và X-Input-Epoch đúng phiên. Nhận một lần; mất phản hồi không phát lại. Android bật chế độ tay trước khi gọi."
+      }
+    },
+    "/api/v1/monitor/{device_id}/input-result": {
+      "post": {
+        "tags": [
+          "Live device monitoring"
+        ],
+        "summary": "Android báo kết quả thao tác",
+        "operationId": "input_result_api_v1_monitor__device_id__input_result_post",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            },
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          {
+            "name": "X-Monitor-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Monitor-Token"
+            },
+            "description": ""
+          },
+          {
+            "name": "X-Input-Epoch",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Input-Epoch"
+            },
+            "description": ""
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InputResult"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Token và epoch riêng máy. Chỉ nhận kết quả của lệnh DISPATCHED, không giữ nội dung nhập sau hoàn thành."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchDeleteRequest": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Ids",
+            "description": "Danh sách ID số của tài khoản trong database cần xóa."
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "BatchDeleteRequest"
+      },
+      "BatchImportRequest": {
+        "properties": {
+          "accounts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Accounts",
+            "description": "Mảng tài khoản; body import chấp nhận object với các bí danh được mô tả tại endpoint."
+          }
+        },
+        "type": "object",
+        "required": [
+          "accounts"
+        ],
+        "title": "BatchImportRequest"
+      },
+      "BatchStatusCheckRequest": {
+        "properties": {
+          "video_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Video Ids",
+            "description": "Danh sách mã video TikTok hoặc URL để kiểm tra trạng thái hàng loạt."
+          }
+        },
+        "type": "object",
+        "required": [
+          "video_ids"
+        ],
+        "title": "BatchStatusCheckRequest"
+      },
+      "BatchUpdateAccountsRequest": {
+        "properties": {
+          "account_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "minItems": 1,
+            "title": "Account Ids",
+            "description": "ID số tài khoản cần chia; 1–20000 phần tử, ID dương, loại trùng trước chia."
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "description": "Trạng thái đối tượng. Với tài khoản là chuỗi tự do viết hoa; với update video chỉ BANNED được gán trực tiếp, còn lại backend tính theo target."
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform",
+            "description": "Mạng xã hội hoặc nền tảng của tài khoản (TIKTOK, FACEBOOK, ZALO, YOUTUBE, INSTAGRAM, OTHER)."
+          },
+          "assigned_device": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Device",
+            "description": "Mã hoặc tên thiết bị gán cho tài khoản, ví dụ DEV_001 hoặc Chưa gán."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note",
+            "description": "Ghi chú bổ sung tùy chọn cho đối tượng."
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_ids"
+        ],
+        "title": "BatchUpdateAccountsRequest"
+      },
+      "BatchUpdateGroupRequest": {
+        "properties": {
+          "device_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Device Ids",
+            "description": "Mã thiết bị chuỗi cần nhận tài khoản; 1–500 phần tử, mã phải tồn tại."
+          },
+          "group_name": {
+            "type": "string",
+            "title": "Group Name",
+            "description": "Tên nhóm của thiết bị (ví dụ Box 01, Dàn 1, Mặc định) để phân loại và quản lý theo cụm phone farm."
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_ids",
+          "group_name"
+        ],
+        "title": "BatchUpdateGroupRequest"
+      },
+      "CheckVideoViewRequest": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Url",
+            "description": "URL video/đường dẫn nguồn; việc tách video ID hiện dựa trên đoạn cuối URL."
+          }
+        },
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "CheckVideoViewRequest"
+      },
+      "CreateDeviceGroupRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Tên hiển thị. Kiểm tra thêm quy tắc cụ thể ở mô tả endpoint."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note",
+            "description": "Ghi chú bổ sung tùy chọn cho đối tượng."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "CreateDeviceGroupRequest"
+      },
+      "DistributeAccountsRequest": {
+        "properties": {
+          "account_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "minItems": 1,
+            "title": "Account Ids",
+            "description": "ID số tài khoản cần chia; 1–20000 phần tử, ID dương, loại trùng trước chia."
+          },
+          "device_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Device Ids",
+            "description": "Mã thiết bị chuỗi cần nhận tài khoản; 1–500 phần tử, mã phải tồn tại."
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_ids",
+          "device_ids"
+        ],
+        "title": "DistributeAccountsRequest"
+      },
+      "GenerateRequest": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "gemini"
+            ],
+            "title": "Provider",
+            "description": "Nhà cung cấp AI: openai hoặc gemini; server giữ khóa và model."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 12000,
+            "minLength": 1,
+            "title": "Prompt",
+            "description": "Yêu cầu người dùng cho AI, 1–12000 ký tự, không được chỉ có khoảng trắng."
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Turn"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "History",
+            "description": "Tối đa 12 lượt hội thoại {role,content}; gửi lịch sử cần thiết để AI sửa mẫu."
+          },
+          "current_document": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Document",
+            "description": "Document kịch bản làm ngữ cảnh hoặc null. Chỉ gửi khi người dùng chọn; che dữ liệu có tên bí mật là best effort."
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "prompt"
+        ],
+        "title": "GenerateRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail",
+            "description": "Chuỗi lỗi HTTP hoặc danh sách HTTPValidationError; client phải xử lý cả hai dạng."
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HeartbeatRequest": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Device Id",
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id"
+        ],
+        "title": "HeartbeatRequest"
+      },
+      "InputCommand": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "tap",
+              "swipe",
+              "text",
+              "back",
+              "home",
+              "recents"
+            ],
+            "title": "Action",
+            "description": "Thao tác được phép, không nhận shell command."
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X",
+            "description": "Tọa độ ngang card trên canvas web, không phải tọa độ TAP trên điện thoại."
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y",
+            "description": "Tọa độ dọc card trên canvas web, không phải tọa độ TAP trên điện thoại."
+          },
+          "end_x": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End X",
+            "description": "Hoành độ cuối vuốt."
+          },
+          "end_y": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Y",
+            "description": "Tung độ cuối vuốt."
+          },
+          "duration": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 50.0,
+            "title": "Duration",
+            "description": "Thời gian vuốt mili giây.",
+            "default": 350
+          },
+          "aspect": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aspect",
+            "description": "Tỷ lệ rộng/cao để phát hiện xoay màn hình."
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text",
+            "description": "Thay nội dung ô đang focus, không ghi log nội dung."
+          }
+        },
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "InputCommand"
+      },
+      "InputMode": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "description": "Bật điều khiển tay; Android 1.4 tạm dừng kịch bản ở điểm an toàn trước khi nhận lệnh, tắt để tiếp tục."
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "InputMode"
+      },
+      "InputResult": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Id",
+            "description": "ID đối tượng; xem loại đối tượng/endpoint. Kịch bản trả id chuỗi, lượt chạy UUID, tài khoản/thiết bị/video là số database."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SUCCEEDED",
+              "FAILED"
+            ],
+            "title": "Status",
+            "description": "Trạng thái đối tượng. Với tài khoản là chuỗi tự do viết hoa; với update video chỉ BANNED được gán trực tiếp, còn lại backend tính theo target."
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Message",
+            "description": "Thông báo/kết quả dạng chuỗi; report mặc định rỗng và tối đa 2000 ký tự.",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "InputResult"
+      },
+      "MonitorEvent": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Message",
+            "description": "Thông báo/kết quả dạng chuỗi; report mặc định rỗng và tối đa 2000 ký tự."
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time",
+            "description": "Thời điểm sự kiện tại điện thoại, mili giây Unix."
+          },
+          "seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seq",
+            "description": "Số thứ tự trong tiến trình Android; có thể bắt đầu lại sau khi app khởi động."
+          },
+          "running": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Running",
+            "description": "Kịch bản có đang chạy hay không."
+          },
+          "serviceConnected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serviceconnected",
+            "description": "Dịch vụ Accessibility có đang kết nối thật hay không."
+          },
+          "deviceId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deviceid",
+            "description": "Mã Android của thiết bị phát; nếu có phải khớp đường dẫn."
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "description": "Thông báo dài đã được rút gọn ở Android.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "MonitorEvent"
+      },
+      "MonitorLogBatch": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/MonitorEvent"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Events",
+            "description": "Tối đa 100 log mỗi lô, theo thứ tự phát sinh."
+          }
+        },
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "title": "MonitorLogBatch"
+      },
+      "MonitorRequest": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "remote",
+              "adb"
+            ],
+            "title": "Source",
+            "description": "remote: điện thoại tự chia sẻ sau khi đồng ý; adb: cầu nối USB/ADB trên máy tính."
+          }
+        },
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "title": "MonitorRequest"
+      },
+      "PartnerAddVideoRequest": {
+        "properties": {
+          "partner_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partner Key",
+            "description": "Khóa đối tác so với PARTNER_API_KEY nếu server cấu hình; đây là trường body, không phải X-Admin-Key."
+          },
+          "videos": {
+            "items": {
+              "$ref": "#/components/schemas/PartnerVideoItem"
+            },
+            "type": "array",
+            "title": "Videos",
+            "description": "Mảng video nhập từ đối tác: url,current_views,target_views."
+          }
+        },
+        "type": "object",
+        "required": [
+          "videos"
+        ],
+        "title": "PartnerAddVideoRequest"
+      },
+      "PartnerVideoItem": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Url",
+            "description": "URL video/đường dẫn nguồn; việc tách video ID hiện dựa trên đoạn cuối URL."
+          },
+          "current_views": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Current Views",
+            "default": 0,
+            "description": "Tổng view thực tế hiện tại, không phải delta cộng thêm; số nguyên không âm trong request video."
+          },
+          "target_views": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Target Views",
+            "default": 1000,
+            "description": "Mục tiêu tổng view của video, số nguyên >0."
+          }
+        },
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "PartnerVideoItem"
+      },
+      "RealViewItem": {
+        "properties": {
+          "video_id": {
+            "type": "integer",
+            "title": "Video Id",
+            "description": "Video.id số của database (API tool), không phải ID TikTok."
+          },
+          "real_views": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Real Views",
+            "description": "Tổng view thực tế thay thế current_views. Model hiện không có ràng buộc >=0."
+          }
+        },
+        "type": "object",
+        "required": [
+          "video_id",
+          "real_views"
+        ],
+        "title": "RealViewItem"
+      },
+      "RecordLoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "description": "Tên đăng nhập TikTok; dùng để tra/cập nhật tài khoản trên server."
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id",
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "default": "LIVE",
+            "description": "Trạng thái đối tượng. Với tài khoản là chuỗi tự do viết hoa; với update video chỉ BANNED được gán trực tiếp, còn lại backend tính theo target."
+          }
+        },
+        "type": "object",
+        "required": [
+          "username"
+        ],
+        "title": "RecordLoginRequest"
+      },
+      "RegisterDeviceRequest": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Device Id",
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          "device_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Name",
+            "description": "Tên hiển thị/gợi nhớ của máy; không dùng làm khóa duy nhất."
+          },
+          "battery": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Battery",
+            "default": 100,
+            "description": "Phần trăm pin 0–100. register bỏ sót mặc định 100; gửi null không cập nhật pin máy cũ."
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id"
+        ],
+        "title": "RegisterDeviceRequest"
+      },
+      "ReportRequest": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id",
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Chỉ SUCCEEDED, FAILED hoặc CANCELLED."
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Message",
+            "default": "",
+            "description": "Thông báo/kết quả dạng chuỗi; report mặc định rỗng và tối đa 2000 ký tự."
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "status"
+        ],
+        "title": "ReportRequest"
+      },
+      "ScenarioCreateRequest": {
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 2.0,
+            "title": "Schemaversion",
+            "default": 2,
+            "description": "Phiên bản contract, chỉ 2 được chấp nhận."
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id",
+            "description": "ID đối tượng; xem loại đối tượng/endpoint. Kịch bản trả id chuỗi, lượt chạy UUID, tài khoản/thiết bị/video là số database."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Tên hiển thị. Kiểm tra thêm quy tắc cụ thể ở mô tả endpoint."
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioNodeSchema"
+            },
+            "type": "array",
+            "title": "Nodes",
+            "description": "Mảng card gồm id,type,category,title,desc,x,y,config,extra. Cần đúng một START."
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioEdgeSchema"
+            },
+            "type": "array",
+            "title": "Edges",
+            "description": "Mảng dây gồm id,from,fromPort,to; mỗi cổng ra tối đa một dây."
+          },
+          "variables": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioVariableSchema"
+            },
+            "type": "array",
+            "title": "Variables",
+            "description": "Mảng biến name,type,value. Tên chứa chữ/số/_, không được toàn số, không trùng."
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updatedat",
+            "description": "Metadata thời gian trong document; không dùng làm khóa chống ghi đè."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "nodes",
+          "edges"
+        ],
+        "title": "ScenarioCreateRequest"
+      },
+      "ScenarioEdgeSchema": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "ID đối tượng; xem loại đối tượng/endpoint. Kịch bản trả id chuỗi, lượt chạy UUID, tài khoản/thiết bị/video là số database."
+          },
+          "from": {
+            "type": "string",
+            "title": "From",
+            "description": "ID card nguồn của dây."
+          },
+          "fromPort": {
+            "type": "string",
+            "title": "Fromport",
+            "description": "Tên cổng ra: TRUE/FALSE/LAP/XONG/ERROR hoặc cổng riêng của loại card."
+          },
+          "to": {
+            "type": "string",
+            "title": "To",
+            "description": "ID card đích của dây; không nối vào START/SUB_START."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "fromPort",
+          "to"
+        ],
+        "title": "ScenarioEdgeSchema"
+      },
+      "ScenarioNodeSchema": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "ID đối tượng; xem loại đối tượng/endpoint. Kịch bản trả id chuỗi, lượt chạy UUID, tài khoản/thiết bị/video là số database."
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Mã loại card, ví dụ TAP, IF_COMPARE, LOOP_FOR; START là điểm đầu."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "Nhóm giao diện của card; không quyết định lệnh Android."
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Tên hoạt động/card trên web; app ghi thêm tên này vào log bước chạy."
+          },
+          "desc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Desc",
+            "description": "Mô tả giao diện để người dùng hiểu card."
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X",
+            "description": "Tọa độ ngang card trên canvas web, không phải tọa độ TAP trên điện thoại."
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y",
+            "description": "Tọa độ dọc card trên canvas web, không phải tọa độ TAP trên điện thoại."
+          },
+          "config": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Config",
+            "description": "Thông số thực thi riêng từng loại card. Xem src/SCENARIO_CONTRACT.md và docs/WEB_APP.vi.md."
+          },
+          "extra": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra",
+            "description": "Trường hiển thị bổ sung/legacy; runner dùng type và config để thực thi."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "title": "ScenarioNodeSchema"
+      },
+      "ScenarioRenameRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Tên hiển thị. Kiểm tra thêm quy tắc cụ thể ở mô tả endpoint."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ScenarioRenameRequest"
+      },
+      "ScenarioSummaryResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "ID đối tượng; xem loại đối tượng/endpoint. Kịch bản trả id chuỗi, lượt chạy UUID, tài khoản/thiết bị/video là số database."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Tên hiển thị. Kiểm tra thêm quy tắc cụ thể ở mô tả endpoint."
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At",
+            "description": "Thời gian cập nhật trên server; gửi nguyên chuỗi vào expectedUpdatedAt khi lưu để phát hiện thay đổi đồng thời."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "ScenarioSummaryResponse"
+      },
+      "ScenarioUpdateRequest": {
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 2.0,
+            "title": "Schemaversion",
+            "default": 2,
+            "description": "Phiên bản contract, chỉ 2 được chấp nhận."
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id",
+            "description": "ID đối tượng; xem loại đối tượng/endpoint. Kịch bản trả id chuỗi, lượt chạy UUID, tài khoản/thiết bị/video là số database."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Tên hiển thị. Kiểm tra thêm quy tắc cụ thể ở mô tả endpoint."
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioNodeSchema"
+            },
+            "type": "array",
+            "title": "Nodes",
+            "description": "Mảng card gồm id,type,category,title,desc,x,y,config,extra. Cần đúng một START."
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioEdgeSchema"
+            },
+            "type": "array",
+            "title": "Edges",
+            "description": "Mảng dây gồm id,from,fromPort,to; mỗi cổng ra tối đa một dây."
+          },
+          "variables": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioVariableSchema"
+            },
+            "type": "array",
+            "title": "Variables",
+            "description": "Mảng biến name,type,value. Tên chứa chữ/số/_, không được toàn số, không trùng."
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updatedat",
+            "description": "Metadata thời gian trong document; không dùng làm khóa chống ghi đè."
+          },
+          "expectedUpdatedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expectedupdatedat",
+            "description": "Phiên bản server từ updated_at của lần đọc. Gửi khi update để phát hiện thay đổi đồng thời (409)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "nodes",
+          "edges"
+        ],
+        "title": "ScenarioUpdateRequest"
+      },
+      "ScenarioVariableSchema": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Tên hiển thị. Kiểm tra thêm quy tắc cụ thể ở mô tả endpoint."
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Loại biến: Static, Dynamic Account, Runtime. Runtime được app nạp/ghi lúc chạy."
+          },
+          "value": {
+            "type": "string",
+            "title": "Value",
+            "description": "Giá trị biến dạng chuỗi. Mảng/object JSON dùng JSON string; tham chiếu bằng {{TEN_BIEN}}."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "value"
+        ],
+        "title": "ScenarioVariableSchema"
+      },
+      "StartRequest": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Device Id",
+            "description": "Mã thiết bị Android dạng chuỗi; khác id số trong bảng devices."
+          },
+          "scenario_id": {
+            "type": "integer",
+            "title": "Scenario Id",
+            "description": "ID số kịch bản no-code lưu trên server; runs/start yêu cầu kịch bản tồn tại, không nhận sentinel -1."
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "scenario_id"
+        ],
+        "title": "StartRequest"
+      },
+      "Turn": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
+            "description": "Vai trò hội thoại AI, chỉ user hoặc assistant."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 12000,
+            "minLength": 1,
+            "title": "Content",
+            "description": "Nội dung lượt hội thoại AI, 1–12000 ký tự."
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "Turn"
+      },
+      "UpdateAccountRequest": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username",
+            "description": "Tên đăng nhập TikTok; dùng để tra/cập nhật tài khoản trên server."
+          },
+          "password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password",
+            "description": "Mật khẩu đăng nhập. Không đưa giá trị thật vào tài liệu hoặc log."
+          },
+          "two_fa": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Two Fa",
+            "description": "Secret 2FA, không phải mã OTP 6 chữ số. Biến app có bí danh twoFa/two_fa."
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform",
+            "description": "Mạng xã hội hoặc nền tảng của tài khoản (TIKTOK, FACEBOOK, ZALO, YOUTUBE, INSTAGRAM, OTHER)."
+          },
+          "assigned_device": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Device",
+            "description": "Mã hoặc tên thiết bị gán cho tài khoản, ví dụ DEV_001 hoặc Chưa gán."
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "description": "Trạng thái đối tượng. Với tài khoản là chuỗi tự do viết hoa; với update video chỉ BANNED được gán trực tiếp, còn lại backend tính theo target."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note",
+            "description": "Ghi chú bổ sung tùy chọn cho đối tượng."
+          }
+        },
+        "type": "object",
+        "title": "UpdateAccountRequest"
+      },
+      "UpdateAccountStatusRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "description": "Tên đăng nhập TikTok; dùng để tra/cập nhật tài khoản trên server."
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Trạng thái đối tượng. Với tài khoản là chuỗi tự do viết hoa; với update video chỉ BANNED được gán trực tiếp, còn lại backend tính theo target."
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "status"
+        ],
+        "title": "UpdateAccountStatusRequest"
+      },
+      "UpdateDeviceNameRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Tên hiển thị. Kiểm tra thêm quy tắc cụ thể ở mô tả endpoint."
+          },
+          "group_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Name",
+            "description": "Tên nhóm của thiết bị (ví dụ Box 01, Dàn 1, Mặc định) để phân loại và quản lý theo cụm phone farm."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "UpdateDeviceNameRequest"
+      },
+      "UpdateRealViewsReq": {
+        "properties": {
+          "updates": {
+            "items": {
+              "$ref": "#/components/schemas/RealViewItem"
+            },
+            "type": "array",
+            "title": "Updates",
+            "description": "Danh sách {video_id,real_views} dành riêng API tool/update-real-views."
+          }
+        },
+        "type": "object",
+        "required": [
+          "updates"
+        ],
+        "title": "UpdateRealViewsReq"
+      },
+      "UpdateSettingRequest": {
+        "properties": {
+          "open_link_delay": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Link Delay",
+            "default": 5,
+            "description": "Giây chờ trước khi mở link video. Mặc định 5; số nguyên >0."
+          },
+          "video_load_delay": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Video Load Delay",
+            "default": 3,
+            "description": "Giây chờ video tải sau khi mở. Mặc định 3; số nguyên >0."
+          },
+          "watch_time_min": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Watch Time Min",
+            "default": 15,
+            "description": "Thời gian xem tối thiểu tính bằng giây; mặc định 15, số nguyên >0."
+          },
+          "watch_time_max": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Watch Time Max",
+            "default": 30,
+            "description": "Thời gian xem tối đa tính bằng giây; mặc định 30, không nhỏ hơn watch_time_min."
+          },
+          "views_before_rest": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Views Before Rest",
+            "default": 10,
+            "description": "Ngưỡng/lượt làm việc của mã mặc định, mặc định 10. Luồng hiện tại còn dùng làm giới hạn vòng luân phiên và số video của phiên một tài khoản; không phải mọi no-code tự áp dụng."
+          },
+          "rest_time_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rest Time Minutes",
+            "default": 5,
+            "description": "Phút nghỉ được lưu trong cấu hình, mặc định 5. Không bảo đảm mỗi luồng hiện tại có bước nghỉ; no-code phải cấu hình thời gian chờ riêng."
+          },
+          "max_views_per_video": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Views Per Video",
+            "default": 1000,
+            "description": "Ngưỡng view cấu hình, mặc định 1000; không tự thay target_views của video hay count của card."
+          },
+          "target_platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Platform",
+            "default": "ALL",
+            "description": "Mạng xã hội mục tiêu (TIKTOK, FACEBOOK, ZALO, YOUTUBE, INSTAGRAM, OTHER, hoặc ALL). Khi Android lấy cấu hình thì chỉ cấp tài khoản thuộc nền tảng này."
+          },
+          "default_scenario_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Scenario Id",
+            "description": "Kịch bản toàn cục: null chưa chọn; -1 chạy mã mặc định app; ID dương chạy document đó nếu tồn tại."
+          }
+        },
+        "type": "object",
+        "title": "UpdateSettingRequest"
+      },
+      "UpdateVideoViewsRequest": {
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "title": "Video Id",
+            "description": "Mã video TikTok dạng chuỗi, dùng tra Video.video_id."
+          },
+          "current_views": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Current Views",
+            "description": "Tổng view thực tế hiện tại, không phải delta cộng thêm; số nguyên không âm trong request video."
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "description": "Trạng thái đối tượng. Với tài khoản là chuỗi tự do viết hoa; với update video chỉ BANNED được gán trực tiếp, còn lại backend tính theo target."
+          }
+        },
+        "type": "object",
+        "required": [
+          "video_id",
+          "current_views"
+        ],
+        "title": "UpdateVideoViewsRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location",
+            "description": "Vị trí dữ liệu sai trong lỗi validation, ví dụ body/watch_time_min."
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message",
+            "description": "Thông báo lỗi validation của Pydantic."
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type",
+            "description": "Mã lỗi validation của Pydantic."
+          },
+          "input": {
+            "title": "Input",
+            "description": "Giá trị đầu vào bị từ chối trong phản hồi validation. Có thể chứa dữ liệu nhạy cảm, tránh ghi nguyên response lỗi vào log."
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context",
+            "description": "Ngữ cảnh/ràng buộc gây lỗi validation, ví dụ giới hạn độ dài hoặc miền giá trị."
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VideoBatchImportRequest": {
+        "properties": {
+          "videos_data": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Videos Data",
+            "description": "Mảng chuỗi URL|View cần thêm, ví dụ https://www.tiktok.com/@demo/video/123|1000."
+          },
+          "proxy_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "password",
+                "writeOnly": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proxy Url",
+            "description": "Proxy HTTP(S) tùy chọn cho dịch vụ check view; hỗ trợ tài khoản trong URL, không trả lại giá trị trong tiến độ."
+          },
+          "setting_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Setting Id",
+            "default": 1,
+            "description": "ID số cấu hình liên kết video, mặc định 1 khi import; không phải ID kịch bản."
+          }
+        },
+        "type": "object",
+        "required": [
+          "videos_data"
+        ],
+        "title": "VideoBatchImportRequest"
+      },
+      "ViewProxyRequest": {
+        "properties": {
+          "proxies_text": {
+            "type": "string",
+            "format": "password",
+            "title": "Proxies Text",
+            "description": "Mỗi dòng ip:port hoặc ip:port:user:pass. Chuỗi rỗng để xóa danh sách. Không trả lại mật khẩu.",
+            "writeOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "proxies_text"
+        ],
+        "title": "ViewProxyRequest"
+      }
+    }
+  }
+}

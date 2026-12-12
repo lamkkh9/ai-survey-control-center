@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "name": "Tách chuỗi thành nhóm ký tự",
+  "variables": [
+    { "name": "chuoi_nguon", "type": "Static", "value": "ABCDE" },
+    { "name": "so_ky_tu", "type": "Static", "value": "2" },
+    { "name": "ky_tu", "type": "Runtime", "value": "" },
+    { "name": "so_nhom", "type": "Runtime", "value": "" }
+  ],
+  "nodes": [
+    { "id": "start", "type": "START", "title": "Bắt đầu", "x": 80, "y": 160 },
+    {
+      "id": "split", "type": "SPLIT_TEXT", "title": "Tách nhóm ký tự", "x": 380, "y": 160,
+      "config": { "mode": "characters", "source": "{{chuoi_nguon}}", "chunkSize": "{{so_ky_tu}}", "targetVar": "ky_tu", "countVar": "so_nhom" }
+    },
+    {
+      "id": "log", "type": "LOG", "title": "Xem nhóm hiện tại", "x": 380, "y": 380,
+      "config": { "text": "Nhóm hiện tại: {{ky_tu}}; tổng số nhóm: {{so_nhom}}" }
+    },
+    { "id": "end", "type": "END", "title": "Kết thúc", "x": 750, "y": 160, "config": {} }
+  ],
+  "edges": [
+    { "id": "start-split", "from": "start", "fromPort": "TRUE", "to": "split" },
+    { "id": "split-log", "from": "split", "fromPort": "TRUE", "to": "log" },
+    { "id": "next-group", "from": "log", "fromPort": "TRUE", "to": "split" },
+    { "id": "exhausted", "from": "split", "fromPort": "HET_DONG", "to": "end" }
+  ]
+}

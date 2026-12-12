@@ -1,0 +1,2545 @@
+{
+  "schemaVersion": 2,
+  "note": "Tự sinh từ App.jsx. Mỗi mục: đầu vào + kết quả mong đợi (expect) hoặc lỗi mong đợi (error). Biến \"null\" nghĩa là biến tồn tại nhưng chưa có giá trị (counter.current=null: chưa có biến).",
+  "interpolate": [
+    {
+      "text": "am start -d \"https://t/video/{{id}}\" {{package}}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "am start -d \"https://t/video/7\" com.x"
+    },
+    {
+      "text": "{\"a\":1}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "{\"a\":1}"
+    },
+    {
+      "text": "{\"a\":{\"b\":1}}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "{\"a\":{\"b\":1}}"
+    },
+    {
+      "text": "{\"user\":\"{{name}}\",\"coin\":{{coin}}}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "{\"user\":\"bob\",\"coin\":5}"
+    },
+    {
+      "text": "video/{id}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "video/{id}"
+    },
+    {
+      "text": "x {{khong_co}} y",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "x {{khong_co}} y"
+    },
+    {
+      "text": "{{ id }}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "{{ id }}"
+    },
+    {
+      "text": "user_{{id}}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "user_7"
+    },
+    {
+      "text": "a {{empty}}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "error": "biến {{empty}} chưa có giá trị"
+    },
+    {
+      "text": "{{id}}{{id}}",
+      "vars": {
+        "id": "7",
+        "package": "com.x",
+        "empty": null,
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": "77"
+    }
+  ],
+  "counter": [
+    {
+      "name": "n",
+      "current": null,
+      "op": "=",
+      "value": "abc",
+      "expect": "abc"
+    },
+    {
+      "name": "n",
+      "current": null,
+      "op": "+",
+      "value": "1",
+      "expect": "1"
+    },
+    {
+      "name": "n",
+      "current": "5",
+      "op": "+",
+      "value": "3",
+      "expect": "8"
+    },
+    {
+      "name": "n",
+      "current": "abc",
+      "op": "+",
+      "value": "123",
+      "expect": "abc123"
+    },
+    {
+      "name": "n",
+      "current": null,
+      "op": "-",
+      "value": "2",
+      "expect": "-2"
+    },
+    {
+      "name": "n",
+      "current": "6",
+      "op": "*",
+      "value": "7",
+      "expect": "42"
+    },
+    {
+      "name": "n",
+      "current": "7",
+      "op": "/",
+      "value": "2",
+      "expect": "3.5"
+    },
+    {
+      "name": "n",
+      "current": "0.1",
+      "op": "+",
+      "value": "0.2",
+      "expect": "0.3"
+    },
+    {
+      "name": "n",
+      "current": "7",
+      "op": "/",
+      "value": "0",
+      "error": "chia cho 0 (biến {{n}})"
+    },
+    {
+      "name": "score",
+      "current": "abc",
+      "op": "*",
+      "value": "2",
+      "error": "biến {{score}} đang chứa chữ (\"abc\"), không thể tính số"
+    },
+    {
+      "name": "n",
+      "current": "5",
+      "op": "-",
+      "value": "x",
+      "error": "giá trị \"x\" không phải số, không thể tính với biến {{n}}"
+    },
+    {
+      "name": "n",
+      "current": "",
+      "op": "+",
+      "value": "abc",
+      "expect": "abc"
+    },
+    {
+      "name": "n",
+      "current": "-3",
+      "op": "*",
+      "value": "-2",
+      "expect": "6"
+    }
+  ],
+  "compare": [
+    {
+      "left": "9",
+      "op": "<",
+      "right": "10",
+      "expect": true
+    },
+    {
+      "left": "a9",
+      "op": "<",
+      "right": "a10",
+      "expect": false
+    },
+    {
+      "left": "1.0",
+      "op": "==",
+      "right": "1",
+      "expect": true
+    },
+    {
+      "left": "hello world",
+      "op": "contains",
+      "right": "lo w",
+      "expect": true
+    },
+    {
+      "left": "abc",
+      "op": "startsWith",
+      "right": "ab",
+      "expect": true
+    },
+    {
+      "left": "abc",
+      "op": "endsWith",
+      "right": "ab",
+      "expect": false
+    },
+    {
+      "left": "a",
+      "op": "!=",
+      "right": "b",
+      "expect": true
+    },
+    {
+      "left": "10",
+      "op": ">=",
+      "right": "10",
+      "expect": true
+    },
+    {
+      "left": "",
+      "op": "==",
+      "right": "",
+      "expect": true
+    },
+    {
+      "left": "2",
+      "op": ">",
+      "right": "10",
+      "expect": false
+    },
+    {
+      "left": "abc",
+      "op": "<",
+      "right": "abd",
+      "expect": true
+    }
+  ],
+  "conditions": [
+    {
+      "conditions": [
+        {
+          "left": "{{n}}",
+          "op": ">=",
+          "right": "3"
+        },
+        {
+          "left": "{{s}}",
+          "op": "contains",
+          "right": "ok"
+        }
+      ],
+      "joinOp": "AND",
+      "vars": {
+        "n": 3,
+        "s": "ok!"
+      },
+      "expect": true
+    },
+    {
+      "conditions": [
+        {
+          "left": "{{n}}",
+          "op": ">=",
+          "right": "3"
+        },
+        {
+          "left": "{{s}}",
+          "op": "contains",
+          "right": "ok"
+        }
+      ],
+      "joinOp": "OR",
+      "vars": {
+        "n": 3,
+        "s": "ok!"
+      },
+      "expect": true
+    },
+    {
+      "conditions": [
+        {
+          "left": "{{n}}",
+          "op": ">=",
+          "right": "3"
+        },
+        {
+          "left": "{{s}}",
+          "op": "contains",
+          "right": "ok"
+        }
+      ],
+      "joinOp": "AND",
+      "vars": {
+        "n": 2,
+        "s": "ok!"
+      },
+      "expect": false
+    },
+    {
+      "conditions": [
+        {
+          "left": "{{n}}",
+          "op": ">=",
+          "right": "3"
+        },
+        {
+          "left": "{{s}}",
+          "op": "contains",
+          "right": "ok"
+        }
+      ],
+      "joinOp": "OR",
+      "vars": {
+        "n": 2,
+        "s": "ok!"
+      },
+      "expect": true
+    },
+    {
+      "conditions": [
+        {
+          "left": "{{n}}",
+          "op": ">=",
+          "right": "3"
+        },
+        {
+          "left": "{{s}}",
+          "op": "contains",
+          "right": "ok"
+        }
+      ],
+      "joinOp": "AND",
+      "vars": {
+        "n": 3
+      },
+      "expect": false
+    },
+    {
+      "conditions": [
+        {
+          "left": "{{n}}",
+          "op": ">=",
+          "right": "3"
+        },
+        {
+          "left": "{{s}}",
+          "op": "contains",
+          "right": "ok"
+        }
+      ],
+      "joinOp": "OR",
+      "vars": {
+        "n": 3
+      },
+      "expect": true
+    }
+  ],
+  "splitLine": [
+    {
+      "line": "user1||2faa",
+      "delimiter": "|",
+      "names": [
+        "user",
+        "pass",
+        "two_fa"
+      ],
+      "expect": {
+        "user": "user1",
+        "pass": "",
+        "two_fa": "2faa"
+      }
+    },
+    {
+      "line": "|a|b",
+      "delimiter": "|",
+      "names": [
+        "user",
+        "pass",
+        "two_fa"
+      ],
+      "expect": {
+        "user": "",
+        "pass": "a",
+        "two_fa": "b"
+      }
+    },
+    {
+      "line": "a|b|",
+      "delimiter": "|",
+      "names": [
+        "user",
+        "pass",
+        "two_fa"
+      ],
+      "expect": {
+        "user": "a",
+        "pass": "b",
+        "two_fa": ""
+      }
+    },
+    {
+      "line": "a",
+      "delimiter": "|",
+      "names": [
+        "user",
+        "pass",
+        "two_fa"
+      ],
+      "expect": {
+        "user": "a",
+        "pass": "",
+        "two_fa": ""
+      }
+    },
+    {
+      "line": " a | b | c ",
+      "delimiter": "|",
+      "names": [
+        "user",
+        "pass",
+        "two_fa"
+      ],
+      "expect": {
+        "user": "a",
+        "pass": "b",
+        "two_fa": "c"
+      }
+    },
+    {
+      "line": "a b c",
+      "delimiter": " ",
+      "names": [
+        "user",
+        "pass",
+        "two_fa"
+      ],
+      "expect": {
+        "user": "a",
+        "pass": "b",
+        "two_fa": "c"
+      }
+    },
+    {
+      "line": "a|b|c|d",
+      "delimiter": "|",
+      "names": [
+        "x",
+        "y"
+      ],
+      "expect": {
+        "x": "a",
+        "y": "b"
+      }
+    }
+  ],
+  "splitLines": [
+    {
+      "source": "a|b\n\nc|d\r\n  \n",
+      "expect": [
+        "a|b",
+        "c|d"
+      ]
+    },
+    {
+      "source": "",
+      "expect": []
+    },
+    {
+      "source": "\n\n",
+      "expect": []
+    },
+    {
+      "source": "x",
+      "expect": [
+        "x"
+      ]
+    }
+  ],
+  "splitCharacters": [
+    {
+      "source": "ABCDE",
+      "chunkSize": "1",
+      "expect": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "source": "ABCDE",
+      "chunkSize": "2",
+      "expect": [
+        "AB",
+        "CD",
+        "E"
+      ]
+    },
+    {
+      "source": "ABCDE",
+      "chunkSize": "3",
+      "expect": [
+        "ABC",
+        "DE"
+      ]
+    },
+    {
+      "source": "ABCDE",
+      "chunkSize": "4",
+      "expect": [
+        "ABCD",
+        "E"
+      ]
+    },
+    {
+      "source": "ABCDE",
+      "chunkSize": "9",
+      "expect": [
+        "ABCDE"
+      ]
+    },
+    {
+      "source": "",
+      "chunkSize": "2",
+      "expect": []
+    },
+    {
+      "source": "Đặng🙂字",
+      "chunkSize": "1",
+      "expect": [
+        "Đ",
+        "ặ",
+        "n",
+        "g",
+        "🙂",
+        "字"
+      ]
+    },
+    {
+      "source": "A🙂B🙂C",
+      "chunkSize": "2",
+      "expect": [
+        "A🙂",
+        "B🙂",
+        "C"
+      ]
+    },
+    {
+      "source": " A\nB ",
+      "chunkSize": "2",
+      "expect": [
+        " A",
+        "\nB",
+        " "
+      ]
+    },
+    {
+      "source": "áb",
+      "chunkSize": "1",
+      "expect": [
+        "a",
+        "́",
+        "b"
+      ]
+    },
+    {
+      "source": "abc",
+      "chunkSize": "0",
+      "error": "Số ký tự mỗi lần phải là số nguyên từ 1 đến 100000."
+    },
+    {
+      "source": "abc",
+      "chunkSize": "-1",
+      "error": "Số ký tự mỗi lần phải là số nguyên từ 1 đến 100000."
+    },
+    {
+      "source": "abc",
+      "chunkSize": "1.5",
+      "error": "Số ký tự mỗi lần phải là số nguyên từ 1 đến 100000."
+    },
+    {
+      "source": "abc",
+      "chunkSize": "100001",
+      "error": "Số ký tự mỗi lần phải là số nguyên từ 1 đến 100000."
+    },
+    {
+      "source": "abc",
+      "chunkSize": "",
+      "error": "Số ký tự mỗi lần phải là số nguyên từ 1 đến 100000."
+    },
+    {
+      "source": "abc",
+      "chunkSize": "two",
+      "error": "Số ký tự mỗi lần phải là số nguyên từ 1 đến 100000."
+    }
+  ],
+  "path": [
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "status",
+      "expect": "success"
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "total_accounts",
+      "expect": "50"
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "settings",
+      "expect": "{\"watch_time_min\":3}"
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "settings.watch_time_min",
+      "expect": "3"
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "accounts[1].username",
+      "expect": "user_b"
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "accounts[9].username",
+      "expect": ""
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "accounts.username",
+      "expect": ""
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "nothing",
+      "expect": ""
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "flag",
+      "expect": "true"
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "khong.co",
+      "expect": ""
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "accounts",
+      "expect": "[{\"id\":3,\"username\":\"user_a\",\"password\":\"pass_a\",\"two_fa\":\"AAAA\",\"status\":\"TOO_FREQUENT\"},{\"id\":24,\"username\":\"user_b\",\"password\":\"pass_b\",\"two_fa\":\"BBBB\",\"status\":\"LIVE\"}]"
+    },
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "path": "accounts[0]",
+      "expect": "{\"id\":3,\"username\":\"user_a\",\"password\":\"pass_a\",\"two_fa\":\"AAAA\",\"status\":\"TOO_FREQUENT\"}"
+    }
+  ],
+  "pathSyntax": [
+    {
+      "path": "a",
+      "valid": true
+    },
+    {
+      "path": "a.b",
+      "valid": true
+    },
+    {
+      "path": "a[0]",
+      "valid": true
+    },
+    {
+      "path": "a[0].b",
+      "valid": true
+    },
+    {
+      "path": "[0]",
+      "valid": true
+    },
+    {
+      "path": "[0][1]",
+      "valid": true
+    },
+    {
+      "path": "a.b[2].c",
+      "valid": true
+    },
+    {
+      "path": "",
+      "valid": false
+    },
+    {
+      "path": "a..b",
+      "valid": false
+    },
+    {
+      "path": "a[",
+      "valid": false
+    },
+    {
+      "path": "a[x]",
+      "valid": false
+    },
+    {
+      "path": ".a",
+      "valid": false
+    },
+    {
+      "path": "a b",
+      "valid": false
+    },
+    {
+      "path": "a.",
+      "valid": false
+    }
+  ],
+  "extract": [
+    {
+      "json": {
+        "status": "success",
+        "total_accounts": 50,
+        "settings": {
+          "watch_time_min": 3
+        },
+        "accounts": [
+          {
+            "id": 3,
+            "username": "user_a",
+            "password": "pass_a",
+            "two_fa": "AAAA",
+            "status": "TOO_FREQUENT"
+          },
+          {
+            "id": 24,
+            "username": "user_b",
+            "password": "pass_b",
+            "two_fa": "BBBB",
+            "status": "LIVE"
+          }
+        ],
+        "nothing": null,
+        "flag": true
+      },
+      "rows": [
+        {
+          "path": "accounts",
+          "targetVar": "accounts"
+        },
+        {
+          "path": "total_accounts",
+          "targetVar": "total"
+        },
+        {
+          "path": "khong.co",
+          "targetVar": "nothing"
+        }
+      ],
+      "vars": {},
+      "expect": {
+        "accounts": "[{\"id\":3,\"username\":\"user_a\",\"password\":\"pass_a\",\"two_fa\":\"AAAA\",\"status\":\"TOO_FREQUENT\"},{\"id\":24,\"username\":\"user_b\",\"password\":\"pass_b\",\"two_fa\":\"BBBB\",\"status\":\"LIVE\"}]",
+        "total": "50",
+        "nothing": ""
+      }
+    },
+    {
+      "json": [
+        {
+          "id": 3,
+          "username": "user_a",
+          "password": "pass_a",
+          "two_fa": "AAAA",
+          "status": "TOO_FREQUENT"
+        },
+        {
+          "id": 24,
+          "username": "user_b",
+          "password": "pass_b",
+          "two_fa": "BBBB",
+          "status": "LIVE"
+        }
+      ],
+      "rows": [
+        {
+          "path": "[{{i}}].status",
+          "targetVar": "acc_status",
+          "condition": {
+            "conditions": [
+              {
+                "left": "{{acc_status}}",
+                "op": "==",
+                "right": "LIVE"
+              }
+            ],
+            "joinOp": "AND"
+          }
+        },
+        {
+          "path": "[{{i}}].username",
+          "targetVar": "user"
+        },
+        {
+          "path": "[{{i}}].password",
+          "targetVar": "pass"
+        },
+        {
+          "path": "[{{i}}].two_fa",
+          "targetVar": "two_fa"
+        }
+      ],
+      "vars": {
+        "i": "0",
+        "acc_status": "",
+        "user": "",
+        "pass": "",
+        "two_fa": ""
+      },
+      "expect": {
+        "i": "0",
+        "acc_status": "TOO_FREQUENT",
+        "user": "",
+        "pass": "",
+        "two_fa": ""
+      }
+    },
+    {
+      "json": [
+        {
+          "id": 3,
+          "username": "user_a",
+          "password": "pass_a",
+          "two_fa": "AAAA",
+          "status": "TOO_FREQUENT"
+        },
+        {
+          "id": 24,
+          "username": "user_b",
+          "password": "pass_b",
+          "two_fa": "BBBB",
+          "status": "LIVE"
+        }
+      ],
+      "rows": [
+        {
+          "path": "[{{i}}].status",
+          "targetVar": "acc_status",
+          "condition": {
+            "conditions": [
+              {
+                "left": "{{acc_status}}",
+                "op": "==",
+                "right": "LIVE"
+              }
+            ],
+            "joinOp": "AND"
+          }
+        },
+        {
+          "path": "[{{i}}].username",
+          "targetVar": "user"
+        },
+        {
+          "path": "[{{i}}].password",
+          "targetVar": "pass"
+        },
+        {
+          "path": "[{{i}}].two_fa",
+          "targetVar": "two_fa"
+        }
+      ],
+      "vars": {
+        "i": "1",
+        "acc_status": "",
+        "user": "",
+        "pass": "",
+        "two_fa": ""
+      },
+      "expect": {
+        "i": "1",
+        "acc_status": "LIVE",
+        "user": "user_b",
+        "pass": "pass_b",
+        "two_fa": "BBBB"
+      }
+    },
+    {
+      "json": [
+        {
+          "id": 3,
+          "username": "user_a",
+          "password": "pass_a",
+          "two_fa": "AAAA",
+          "status": "TOO_FREQUENT"
+        },
+        {
+          "id": 24,
+          "username": "user_b",
+          "password": "pass_b",
+          "two_fa": "BBBB",
+          "status": "LIVE"
+        }
+      ],
+      "rows": [
+        {
+          "path": "[{{i}}].status",
+          "targetVar": "acc_status",
+          "condition": {
+            "conditions": [
+              {
+                "left": "{{acc_status}}",
+                "op": "==",
+                "right": "LIVE"
+              }
+            ],
+            "joinOp": "AND"
+          }
+        },
+        {
+          "path": "[{{i}}].username",
+          "targetVar": "user"
+        },
+        {
+          "path": "[{{i}}].password",
+          "targetVar": "pass"
+        },
+        {
+          "path": "[{{i}}].two_fa",
+          "targetVar": "two_fa"
+        }
+      ],
+      "vars": {
+        "i": "2",
+        "acc_status": "",
+        "user": "",
+        "pass": "",
+        "two_fa": ""
+      },
+      "expect": {
+        "i": "2",
+        "acc_status": "",
+        "user": "",
+        "pass": "",
+        "two_fa": ""
+      }
+    },
+    {
+      "json": [
+        {
+          "id": 3,
+          "username": "user_a",
+          "password": "pass_a",
+          "two_fa": "AAAA",
+          "status": "TOO_FREQUENT"
+        },
+        {
+          "id": 24,
+          "username": "user_b",
+          "password": "pass_b",
+          "two_fa": "BBBB",
+          "status": "LIVE"
+        }
+      ],
+      "rows": [
+        {
+          "path": "[0].status",
+          "targetVar": "s",
+          "condition": {
+            "conditions": [
+              {
+                "left": "{{s}}",
+                "op": "==",
+                "right": "LIVE"
+              },
+              {
+                "left": "{{s}}",
+                "op": "contains",
+                "right": "FREQ"
+              }
+            ],
+            "joinOp": "OR"
+          }
+        },
+        {
+          "path": "[0].id",
+          "targetVar": "id"
+        }
+      ],
+      "vars": {},
+      "expect": {
+        "s": "TOO_FREQUENT",
+        "id": "3"
+      }
+    }
+  ],
+  "parseJson": [
+    {
+      "config": {
+        "source": "{{accounts}}",
+        "extract": [
+          {
+            "path": "[{{i}}].status",
+            "targetVar": "acc_status",
+            "condition": {
+              "conditions": [
+                {
+                  "left": "{{acc_status}}",
+                  "op": "==",
+                  "right": "LIVE"
+                }
+              ],
+              "joinOp": "AND"
+            }
+          },
+          {
+            "path": "[{{i}}].username",
+            "targetVar": "user"
+          },
+          {
+            "path": "[{{i}}].password",
+            "targetVar": "pass"
+          },
+          {
+            "path": "[{{i}}].two_fa",
+            "targetVar": "two_fa"
+          }
+        ]
+      },
+      "vars": {
+        "accounts": "[{\"id\":3,\"username\":\"user_a\",\"password\":\"pass_a\",\"two_fa\":\"AAAA\",\"status\":\"TOO_FREQUENT\"},{\"id\":24,\"username\":\"user_b\",\"password\":\"pass_b\",\"two_fa\":\"BBBB\",\"status\":\"LIVE\"}]",
+        "i": "1",
+        "acc_status": "",
+        "user": "",
+        "pass": "",
+        "two_fa": ""
+      },
+      "expectPort": "TRUE",
+      "expectVars": {
+        "accounts": "[{\"id\":3,\"username\":\"user_a\",\"password\":\"pass_a\",\"two_fa\":\"AAAA\",\"status\":\"TOO_FREQUENT\"},{\"id\":24,\"username\":\"user_b\",\"password\":\"pass_b\",\"two_fa\":\"BBBB\",\"status\":\"LIVE\"}]",
+        "i": "1",
+        "acc_status": "LIVE",
+        "user": "user_b",
+        "pass": "pass_b",
+        "two_fa": "BBBB"
+      }
+    },
+    {
+      "config": {
+        "source": "{{accounts}}",
+        "extract": [
+          {
+            "path": "[{{i}}].status",
+            "targetVar": "acc_status",
+            "condition": {
+              "conditions": [
+                {
+                  "left": "{{acc_status}}",
+                  "op": "==",
+                  "right": "LIVE"
+                }
+              ],
+              "joinOp": "AND"
+            }
+          },
+          {
+            "path": "[{{i}}].username",
+            "targetVar": "user"
+          },
+          {
+            "path": "[{{i}}].password",
+            "targetVar": "pass"
+          },
+          {
+            "path": "[{{i}}].two_fa",
+            "targetVar": "two_fa"
+          }
+        ]
+      },
+      "vars": {
+        "accounts": "{hỏng",
+        "i": "0",
+        "user": "giữ"
+      },
+      "expectPort": "LOI_JSON",
+      "expectVars": {
+        "accounts": "{hỏng",
+        "i": "0",
+        "user": "giữ"
+      }
+    },
+    {
+      "config": {
+        "source": "[1,2",
+        "extract": [
+          {
+            "path": "[{{i}}].status",
+            "targetVar": "acc_status",
+            "condition": {
+              "conditions": [
+                {
+                  "left": "{{acc_status}}",
+                  "op": "==",
+                  "right": "LIVE"
+                }
+              ],
+              "joinOp": "AND"
+            }
+          },
+          {
+            "path": "[{{i}}].username",
+            "targetVar": "user"
+          },
+          {
+            "path": "[{{i}}].password",
+            "targetVar": "pass"
+          },
+          {
+            "path": "[{{i}}].two_fa",
+            "targetVar": "two_fa"
+          }
+        ]
+      },
+      "vars": {},
+      "expectPort": "LOI_JSON",
+      "expectVars": {}
+    }
+  ],
+  "httpRequest": [
+    {
+      "config": {
+        "url": "https://api.example.com/video/{{id}}",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "name": "",
+            "value": "bỏ"
+          }
+        ],
+        "body": "{\"user\":\"{{name}}\",\"coin\":{{coin}},\"meta\":{\"a\":1}}",
+        "timeoutMs": "10000"
+      },
+      "vars": {
+        "id": "7",
+        "token": "T",
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": {
+        "method": "POST",
+        "url": "https://api.example.com/video/7",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer T"
+          }
+        ],
+        "body": "{\"user\":\"bob\",\"coin\":5,\"meta\":{\"a\":1}}",
+        "timeoutMs": 10000
+      }
+    },
+    {
+      "config": {
+        "url": "https://api.example.com/video/{{id}}",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "name": "",
+            "value": "bỏ"
+          }
+        ],
+        "body": "{\"user\":\"{{name}}\",\"coin\":{{coin}},\"meta\":{\"a\":1}}",
+        "timeoutMs": "10000"
+      },
+      "vars": {
+        "id": "7",
+        "token": "T",
+        "name": "bob",
+        "coin": "5"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.example.com/video/7",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer T"
+          }
+        ],
+        "timeoutMs": 10000
+      }
+    }
+  ],
+  "varSyntaxUpgrade": [
+    {
+      "text": "am start {package} -d {\"a\":1} {x} {id}",
+      "knownVariables": [
+        "id",
+        "package",
+        "PASSWORD"
+      ],
+      "expect": "am start {{package}} -d {\"a\":1} {x} {{id}}"
+    },
+    {
+      "text": "{{id}} {id}",
+      "knownVariables": [
+        "id",
+        "package",
+        "PASSWORD"
+      ],
+      "expect": "{{id}} {{id}}"
+    },
+    {
+      "text": "Text: \"{PASSWORD}\"",
+      "knownVariables": [
+        "id",
+        "package",
+        "PASSWORD"
+      ],
+      "expect": "Text: \"{{PASSWORD}}\""
+    },
+    {
+      "text": "{ id }",
+      "knownVariables": [
+        "id",
+        "package",
+        "PASSWORD"
+      ],
+      "expect": "{ id }"
+    },
+    {
+      "text": "{id}}",
+      "knownVariables": [
+        "id",
+        "package",
+        "PASSWORD"
+      ],
+      "expect": "{id}}"
+    }
+  ],
+  "loops": [
+    {
+      "name": "đơn giản",
+      "nodes": [
+        {
+          "id": "S",
+          "type": "START"
+        },
+        {
+          "id": "A",
+          "type": "LOOP_FOR"
+        },
+        {
+          "id": "p",
+          "type": "KEY_HOME"
+        },
+        {
+          "id": "q",
+          "type": "KEY_BACK"
+        },
+        {
+          "id": "r",
+          "type": "KEY_HOME"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "S",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "fromPort": "LAP",
+          "to": "p"
+        },
+        {
+          "id": "e3",
+          "from": "p",
+          "fromPort": "TRUE",
+          "to": "q"
+        },
+        {
+          "id": "e4",
+          "from": "q",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e5",
+          "from": "A",
+          "fromPort": "XONG",
+          "to": "r"
+        }
+      ],
+      "expect": {
+        "bodies": {
+          "A": [
+            "p",
+            "q"
+          ]
+        },
+        "backEdges": [
+          "e4"
+        ],
+        "exitEdges": [],
+        "intrusions": [],
+        "openLoops": []
+      }
+    },
+    {
+      "name": "thoát bằng rẽ nhánh",
+      "nodes": [
+        {
+          "id": "S",
+          "type": "START"
+        },
+        {
+          "id": "A",
+          "type": "LOOP_FOR"
+        },
+        {
+          "id": "chk",
+          "type": "IF_COMPARE"
+        },
+        {
+          "id": "q",
+          "type": "KEY_BACK"
+        },
+        {
+          "id": "out",
+          "type": "KEY_HOME"
+        },
+        {
+          "id": "end",
+          "type": "KEY_HOME"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "S",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "fromPort": "LAP",
+          "to": "chk"
+        },
+        {
+          "id": "e3",
+          "from": "chk",
+          "fromPort": "TRUE",
+          "to": "out"
+        },
+        {
+          "id": "e4",
+          "from": "chk",
+          "fromPort": "FALSE",
+          "to": "q"
+        },
+        {
+          "id": "e5",
+          "from": "q",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e6",
+          "from": "A",
+          "fromPort": "XONG",
+          "to": "end"
+        },
+        {
+          "id": "e7",
+          "from": "out",
+          "fromPort": "TRUE",
+          "to": "end"
+        }
+      ],
+      "expect": {
+        "bodies": {
+          "A": [
+            "chk",
+            "q"
+          ]
+        },
+        "backEdges": [
+          "e5"
+        ],
+        "exitEdges": [
+          "e3"
+        ],
+        "intrusions": [],
+        "openLoops": []
+      }
+    },
+    {
+      "name": "bỏ qua vòng này",
+      "nodes": [
+        {
+          "id": "S",
+          "type": "START"
+        },
+        {
+          "id": "A",
+          "type": "LOOP_FOR"
+        },
+        {
+          "id": "chk",
+          "type": "IF_COMPARE"
+        },
+        {
+          "id": "work",
+          "type": "KEY_BACK"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "S",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "fromPort": "LAP",
+          "to": "chk"
+        },
+        {
+          "id": "e3",
+          "from": "chk",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e4",
+          "from": "chk",
+          "fromPort": "FALSE",
+          "to": "work"
+        },
+        {
+          "id": "e5",
+          "from": "work",
+          "fromPort": "TRUE",
+          "to": "A"
+        }
+      ],
+      "expect": {
+        "bodies": {
+          "A": [
+            "chk",
+            "work"
+          ]
+        },
+        "backEdges": [
+          "e3",
+          "e5"
+        ],
+        "exitEdges": [],
+        "intrusions": [],
+        "openLoops": []
+      }
+    },
+    {
+      "name": "dây từ ngoài vào giữa thân",
+      "nodes": [
+        {
+          "id": "S",
+          "type": "START"
+        },
+        {
+          "id": "A",
+          "type": "LOOP_FOR"
+        },
+        {
+          "id": "p",
+          "type": "KEY_HOME"
+        },
+        {
+          "id": "q",
+          "type": "KEY_BACK"
+        },
+        {
+          "id": "r",
+          "type": "KEY_HOME"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "S",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "fromPort": "LAP",
+          "to": "p"
+        },
+        {
+          "id": "e3",
+          "from": "p",
+          "fromPort": "TRUE",
+          "to": "q"
+        },
+        {
+          "id": "e4",
+          "from": "q",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e5",
+          "from": "A",
+          "fromPort": "XONG",
+          "to": "r"
+        },
+        {
+          "id": "e6",
+          "from": "r",
+          "fromPort": "TRUE",
+          "to": "q"
+        }
+      ],
+      "expect": {
+        "bodies": {
+          "A": [
+            "p",
+            "q"
+          ]
+        },
+        "backEdges": [
+          "e4"
+        ],
+        "exitEdges": [],
+        "intrusions": [
+          {
+            "edge": "e6",
+            "loop": "A"
+          }
+        ],
+        "openLoops": []
+      }
+    },
+    {
+      "name": "lồng nhau, thoát cả hai vòng",
+      "nodes": [
+        {
+          "id": "S",
+          "type": "START"
+        },
+        {
+          "id": "A",
+          "type": "LOOP_FOR"
+        },
+        {
+          "id": "B",
+          "type": "LOOP_WHILE"
+        },
+        {
+          "id": "x",
+          "type": "IF_COMPARE"
+        },
+        {
+          "id": "y",
+          "type": "KEY_HOME"
+        },
+        {
+          "id": "z",
+          "type": "KEY_BACK"
+        },
+        {
+          "id": "end",
+          "type": "KEY_HOME"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "S",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "fromPort": "LAP",
+          "to": "B"
+        },
+        {
+          "id": "e3",
+          "from": "B",
+          "fromPort": "LAP",
+          "to": "x"
+        },
+        {
+          "id": "e4",
+          "from": "x",
+          "fromPort": "TRUE",
+          "to": "B"
+        },
+        {
+          "id": "e5",
+          "from": "x",
+          "fromPort": "FALSE",
+          "to": "z"
+        },
+        {
+          "id": "e6",
+          "from": "B",
+          "fromPort": "XONG",
+          "to": "y"
+        },
+        {
+          "id": "e7",
+          "from": "y",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e8",
+          "from": "z",
+          "fromPort": "TRUE",
+          "to": "end"
+        },
+        {
+          "id": "e9",
+          "from": "A",
+          "fromPort": "XONG",
+          "to": "end"
+        }
+      ],
+      "expect": {
+        "bodies": {
+          "A": [
+            "B",
+            "x",
+            "y"
+          ],
+          "B": [
+            "x"
+          ]
+        },
+        "backEdges": [
+          "e4",
+          "e7"
+        ],
+        "exitEdges": [
+          "e5"
+        ],
+        "intrusions": [],
+        "openLoops": []
+      }
+    },
+    {
+      "name": "lồng nhau, thoát vòng trong rồi tiếp vòng ngoài",
+      "nodes": [
+        {
+          "id": "S",
+          "type": "START"
+        },
+        {
+          "id": "A",
+          "type": "LOOP_FOR"
+        },
+        {
+          "id": "B",
+          "type": "LOOP_WHILE"
+        },
+        {
+          "id": "x",
+          "type": "IF_COMPARE"
+        },
+        {
+          "id": "y",
+          "type": "KEY_HOME"
+        },
+        {
+          "id": "z",
+          "type": "KEY_BACK"
+        },
+        {
+          "id": "end",
+          "type": "KEY_HOME"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "S",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "fromPort": "LAP",
+          "to": "B"
+        },
+        {
+          "id": "e3",
+          "from": "B",
+          "fromPort": "LAP",
+          "to": "x"
+        },
+        {
+          "id": "e4",
+          "from": "x",
+          "fromPort": "TRUE",
+          "to": "B"
+        },
+        {
+          "id": "e5",
+          "from": "x",
+          "fromPort": "FALSE",
+          "to": "z"
+        },
+        {
+          "id": "e6",
+          "from": "B",
+          "fromPort": "XONG",
+          "to": "y"
+        },
+        {
+          "id": "e7",
+          "from": "y",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e8",
+          "from": "z",
+          "fromPort": "TRUE",
+          "to": "y"
+        },
+        {
+          "id": "e9",
+          "from": "A",
+          "fromPort": "XONG",
+          "to": "end"
+        }
+      ],
+      "expect": {
+        "bodies": {
+          "A": [
+            "B",
+            "x",
+            "y",
+            "z"
+          ],
+          "B": [
+            "x"
+          ]
+        },
+        "backEdges": [
+          "e4",
+          "e7"
+        ],
+        "exitEdges": [
+          "e5"
+        ],
+        "intrusions": [],
+        "openLoops": []
+      }
+    },
+    {
+      "name": "thân không quay lại",
+      "nodes": [
+        {
+          "id": "S",
+          "type": "START"
+        },
+        {
+          "id": "A",
+          "type": "LOOP_FOR"
+        },
+        {
+          "id": "p",
+          "type": "KEY_HOME"
+        },
+        {
+          "id": "end",
+          "type": "KEY_BACK"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "S",
+          "fromPort": "TRUE",
+          "to": "A"
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "fromPort": "LAP",
+          "to": "p"
+        },
+        {
+          "id": "e3",
+          "from": "p",
+          "fromPort": "TRUE",
+          "to": "end"
+        },
+        {
+          "id": "e4",
+          "from": "A",
+          "fromPort": "XONG",
+          "to": "end"
+        }
+      ],
+      "expect": {
+        "bodies": {
+          "A": []
+        },
+        "backEdges": [],
+        "exitEdges": [],
+        "intrusions": [],
+        "openLoops": [
+          "A"
+        ]
+      }
+    }
+  ],
+  "swipeRandom": {
+    "note": "Mọi điểm (x,y) làm tròn nguyên; sai số làm tròn ±1. \"start/end\" là tọa độ trên TRỤC vuốt, \"cross\" là trục còn lại.",
+    "cases": [
+      {
+        "screen": {
+          "W": 1080,
+          "H": 2400
+        },
+        "direction": "up",
+        "axis": "y",
+        "start": {
+          "min": 1800,
+          "max": 2208
+        },
+        "end": {
+          "min": 200,
+          "max": 608
+        },
+        "cross": {
+          "min": 86.4,
+          "max": 993.6
+        },
+        "maxCrossDrift": 54,
+        "length": 1600
+      },
+      {
+        "screen": {
+          "W": 1080,
+          "H": 2400
+        },
+        "direction": "down",
+        "axis": "y",
+        "start": {
+          "min": 192,
+          "max": 600
+        },
+        "end": {
+          "min": 1792,
+          "max": 2200
+        },
+        "cross": {
+          "min": 86.4,
+          "max": 993.6
+        },
+        "maxCrossDrift": 54,
+        "length": 1600
+      },
+      {
+        "screen": {
+          "W": 1080,
+          "H": 2400
+        },
+        "direction": "left",
+        "axis": "x",
+        "start": {
+          "min": 810,
+          "max": 993.6
+        },
+        "end": {
+          "min": 90,
+          "max": 273.6
+        },
+        "cross": {
+          "min": 192,
+          "max": 2208
+        },
+        "maxCrossDrift": 120,
+        "length": 720
+      },
+      {
+        "screen": {
+          "W": 1080,
+          "H": 2400
+        },
+        "direction": "right",
+        "axis": "x",
+        "start": {
+          "min": 86.4,
+          "max": 270
+        },
+        "end": {
+          "min": 806.4,
+          "max": 990
+        },
+        "cross": {
+          "min": 192,
+          "max": 2208
+        },
+        "maxCrossDrift": 120,
+        "length": 720
+      },
+      {
+        "screen": {
+          "W": 720,
+          "H": 1280
+        },
+        "direction": "up",
+        "axis": "y",
+        "start": {
+          "min": 960,
+          "max": 1177.6000000000001
+        },
+        "end": {
+          "min": 106.66666666666674,
+          "max": 324.2666666666669
+        },
+        "cross": {
+          "min": 57.6,
+          "max": 662.4
+        },
+        "maxCrossDrift": 36,
+        "length": 853.3333333333333
+      },
+      {
+        "screen": {
+          "W": 720,
+          "H": 1280
+        },
+        "direction": "down",
+        "axis": "y",
+        "start": {
+          "min": 102.4,
+          "max": 320
+        },
+        "end": {
+          "min": 955.7333333333332,
+          "max": 1173.3333333333333
+        },
+        "cross": {
+          "min": 57.6,
+          "max": 662.4
+        },
+        "maxCrossDrift": 36,
+        "length": 853.3333333333333
+      },
+      {
+        "screen": {
+          "W": 720,
+          "H": 1280
+        },
+        "direction": "left",
+        "axis": "x",
+        "start": {
+          "min": 540,
+          "max": 662.4
+        },
+        "end": {
+          "min": 60,
+          "max": 182.39999999999998
+        },
+        "cross": {
+          "min": 102.4,
+          "max": 1177.6000000000001
+        },
+        "maxCrossDrift": 64,
+        "length": 480
+      },
+      {
+        "screen": {
+          "W": 720,
+          "H": 1280
+        },
+        "direction": "right",
+        "axis": "x",
+        "start": {
+          "min": 57.6,
+          "max": 180
+        },
+        "end": {
+          "min": 537.6,
+          "max": 660
+        },
+        "cross": {
+          "min": 102.4,
+          "max": 1177.6000000000001
+        },
+        "maxCrossDrift": 64,
+        "length": 480
+      },
+      {
+        "screen": {
+          "W": 1440,
+          "H": 3200
+        },
+        "direction": "up",
+        "axis": "y",
+        "start": {
+          "min": 2400,
+          "max": 2944
+        },
+        "end": {
+          "min": 266.66666666666697,
+          "max": 810.666666666667
+        },
+        "cross": {
+          "min": 115.2,
+          "max": 1324.8
+        },
+        "maxCrossDrift": 72,
+        "length": 2133.333333333333
+      },
+      {
+        "screen": {
+          "W": 1440,
+          "H": 3200
+        },
+        "direction": "down",
+        "axis": "y",
+        "start": {
+          "min": 256,
+          "max": 800
+        },
+        "end": {
+          "min": 2389.333333333333,
+          "max": 2933.333333333333
+        },
+        "cross": {
+          "min": 115.2,
+          "max": 1324.8
+        },
+        "maxCrossDrift": 72,
+        "length": 2133.333333333333
+      },
+      {
+        "screen": {
+          "W": 1440,
+          "H": 3200
+        },
+        "direction": "left",
+        "axis": "x",
+        "start": {
+          "min": 1080,
+          "max": 1324.8
+        },
+        "end": {
+          "min": 120,
+          "max": 364.79999999999995
+        },
+        "cross": {
+          "min": 256,
+          "max": 2944
+        },
+        "maxCrossDrift": 160,
+        "length": 960
+      },
+      {
+        "screen": {
+          "W": 1440,
+          "H": 3200
+        },
+        "direction": "right",
+        "axis": "x",
+        "start": {
+          "min": 115.2,
+          "max": 360
+        },
+        "end": {
+          "min": 1075.2,
+          "max": 1320
+        },
+        "cross": {
+          "min": 256,
+          "max": 2944
+        },
+        "maxCrossDrift": 160,
+        "length": 960
+      }
+    ]
+  },
+  "scrollUntil": [
+    {
+      "maxScrolls": 10,
+      "visibleAfterScrolls": 3,
+      "checkBeforeFirst": true,
+      "expect": {
+        "found": true,
+        "scrolls": 3
+      }
+    },
+    {
+      "maxScrolls": 4,
+      "visibleAfterScrolls": null,
+      "checkBeforeFirst": true,
+      "expect": {
+        "found": false,
+        "scrolls": 4
+      }
+    },
+    {
+      "maxScrolls": 5,
+      "visibleAfterScrolls": 0,
+      "checkBeforeFirst": true,
+      "expect": {
+        "found": true,
+        "scrolls": 0
+      }
+    },
+    {
+      "maxScrolls": 0,
+      "visibleAfterScrolls": null,
+      "checkBeforeFirst": true,
+      "expect": {
+        "found": false,
+        "scrolls": 0
+      }
+    },
+    {
+      "maxScrolls": 3,
+      "visibleAfterScrolls": 3,
+      "checkBeforeFirst": true,
+      "expect": {
+        "found": true,
+        "scrolls": 3
+      }
+    },
+    {
+      "maxScrolls": 3,
+      "visibleAfterScrolls": 4,
+      "checkBeforeFirst": true,
+      "expect": {
+        "found": false,
+        "scrolls": 3
+      }
+    }
+  ],
+  "overlay": [
+    {
+      "config": {
+        "linePackage": "com.zhiliaoapp.musically",
+        "lineVideoCount": "{{i}}/{{tong}}",
+        "lineStatus": "Mở app"
+      },
+      "vars": {
+        "i": "12",
+        "tong": "50"
+      },
+      "expectState": {
+        "linePackage": "com.zhiliaoapp.musically",
+        "lineVideoCount": "12/50",
+        "lineStatus": "Mở app"
+      }
+    },
+    {
+      "config": {
+        "linePackage": "",
+        "lineVideoCount": "",
+        "lineStatus": "Đang xem video"
+      },
+      "vars": {
+        "i": "13",
+        "tong": "50"
+      },
+      "expectState": {
+        "linePackage": "com.zhiliaoapp.musically",
+        "lineVideoCount": "12/50",
+        "lineStatus": "Đang xem video"
+      }
+    },
+    {
+      "config": {
+        "lineVideoCount": "{{i}}/{{tong}}"
+      },
+      "vars": {
+        "i": "14",
+        "tong": "50"
+      },
+      "expectState": {
+        "linePackage": "com.zhiliaoapp.musically",
+        "lineVideoCount": "14/50",
+        "lineStatus": "Đang xem video"
+      }
+    }
+  ],
+  "logFormat": {
+    "pattern": "^\\[\\d{2}:\\d{2}:\\d{2}\\] \\[.+\\] .+$",
+    "example": "[14:05:09] [Samsung SM-J730G] Đã đăng nhập bob"
+  },
+  "waitSemantics": {
+    "note": "random=false → chờ đúng min; random=true → số nguyên ngẫu nhiên trong [min,max]; giá trị sau khi thay biến phải là số ≥ 0, ngược lại lỗi card."
+  }
+}

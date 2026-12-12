@@ -1,0 +1,57 @@
+{
+  "name": "ai-survey-control-center",
+  "version": "1.1.1",
+  "private": true,
+  "description": "AI Survey Control Center · môi trường kiểm thử khảo sát mô phỏng",
+  "author": "No-code Control",
+  "main": "survey-main.cjs",
+  "scripts": {
+    "start": "node launch.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:desktop": "node launch.cjs tests/electron-smoke.cjs",
+    "pack": "npm --prefix .. run build -- --base ./ && electron-builder --win --x64 --dir",
+    "dist": "npm --prefix .. run build -- --base ./ && electron-builder --win nsis portable --x64"
+  },
+  "build": {
+    "appId": "com.ai-survey.control-center",
+    "productName": "AI Survey Control Center",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "survey-main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "AI-Survey-Control-Center-${version}-${arch}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "AI-Survey-Control-Center-${version}-${arch}-Setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "AI-Survey-Control-Center-${version}-${arch}-Portable.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "../dist",
+        "to": "ui"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "26.15.3"
+  }
+}

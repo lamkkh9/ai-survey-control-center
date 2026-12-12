@@ -1,0 +1,56 @@
+.survey-shell {
+  --shell-surface: #020617;
+  --shell-border: #1e293b;
+  --shell-text: #cbd5e1;
+  --shell-muted: #94a3b8;
+  --shell-brand: #67e8f9;
+  --shell-active: #22d3ee;
+  --shell-active-bg: rgb(6 182 212 / 10%);
+  --shell-active-border: rgb(6 182 212 / 30%);
+  --shell-hover: #1e293b;
+}
+
+.survey-shell[data-theme="light"] {
+  --shell-surface: #fff;
+  --shell-border: #cbd5e1;
+  --shell-text: #334155;
+  --shell-muted: #475569;
+  --shell-brand: #155e75;
+  --shell-active: #155e75;
+  --shell-active-bg: #cffafe;
+  --shell-active-border: #67e8f9;
+  --shell-hover: #e2e8f0;
+}
+
+.survey-chrome {
+  background: var(--shell-surface);
+  border-color: var(--shell-border);
+  color: var(--shell-text);
+}
+
+.survey-main { color: #f1f5f9; }
+.survey-brand { color: var(--shell-brand); }
+.survey-nav-item { color: var(--shell-muted); }
+.survey-control { border-color: var(--shell-border); }
+
+.survey-control:hover,
+.survey-nav-item:hover {
+  background: var(--shell-hover);
+}
+
+.survey-nav-item[aria-current="page"] {
+  background: var(--shell-active-bg);
+  border-color: var(--shell-active-border);
+  color: var(--shell-active);
+}
+
+.survey-chrome button:focus-visible {
+  outline: 2px solid var(--shell-active);
+  outline-offset: 2px;
+}
+
+.survey-group { color: var(--shell-muted); }
+.survey-chrome a:focus-visible {
+  outline: 2px solid var(--shell-active);
+  outline-offset: -2px;
+}
